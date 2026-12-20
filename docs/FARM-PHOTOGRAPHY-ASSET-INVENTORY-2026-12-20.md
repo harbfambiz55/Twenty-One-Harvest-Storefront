@@ -1,0 +1,40 @@
+# Farm photography asset inventory
+
+Date: 2026-12-20
+Repository: `harbfambiz55/Twenty-One-Harvest-Storefront`
+
+## Original photographs received
+
+The following original user photographs were supplied in the current conversation. Preserve the originals; do not replace them with stock or generated imagery.
+
+| Original file | Subject | Storefront assessment |
+|---|---|---|
+| `IMG_9474_Original.jpeg` | Mixed-color eggs arranged overhead | Strong egg product image; clean composition and clear egg color variety. |
+| `IMG_2333_Original.jpeg` | Eggs arranged in rows on a towel | Useful secondary egg / farm process image; visible surrounding countertop items make it less suitable for the primary product tile. |
+| `IMG_0416_Original.jpeg` | Single white broiler chicken | Good authentic livestock / farm-story image. |
+| `IMG_0995_Original.jpeg` | Several white chickens in the coop | Good farm-story image; less controlled composition and brighter highlights. |
+| `IMG_0998_Original.jpeg` | Two white chickens in a wooden coop | Strongest current candidate for an authentic chicken/farm hero crop among the supplied images. |
+| `IMG_1002_Original.jpeg` | Single white chicken at coop entrance | Useful supporting farm-story image. |
+| `IMG_0027_Original.jpeg` | Chicks under warm brooder lighting | Useful chick-rearing / farm process story image; orange cast is authentic to the brooder lighting. |
+| `IMG_0026_Original.jpeg` | Group of broiler chickens in the coop | Strong farm-story image showing the flock. |
+| `IMG_0164_Original.jpeg` | Processed whole chickens, individually bagged | Strongest actual product evidence for the whole-chicken offer; use in the chicken product tile rather than a generic raw-chicken stock image. |
+| `IMG_5753_Original.jpeg` | Egg carton with eggs and branded label | Useful packaging / brand-detail image; preserve label details and avoid making claims not legible in the image. |
+
+## Current recommended placements
+
+- Egg product tile: `IMG_9474_Original.jpeg`.
+- Whole chicken product tile: `IMG_0164_Original.jpeg`.
+- Hero / farm section: evaluate `IMG_0998_Original.jpeg` and `IMG_0026_Original.jpeg` against the approved mockup crop; use the image that best preserves subject visibility at desktop and mobile breakpoints.
+- Supporting farm process: `IMG_0416_Original.jpeg`, `IMG_0995_Original.jpeg`, `IMG_1002_Original.jpeg`, and `IMG_0027_Original.jpeg`.
+- Egg packaging detail: `IMG_5753_Original.jpeg`.
+
+## Still not supplied as a separate original
+
+The approved mockup shows a chicken among flowers for the hero and a harvest basket with fruit and flowers for the Our Farm panel. Neither exact photograph is present in this current set. Do not fabricate either scene. Until those exact original photographs are available, choose the best authentic supplied farm photo for the hero and leave the harvest panel using an available real farm image or an intentionally neutral visual treatment.
+
+## Asset handling
+
+- The three initial web derivatives prepared for evaluation were resized to a maximum 1500px edge and saved as optimized progressive JPEGs (quality 82): `eggs.web.jpg`, `flock.web.jpg`, `chicken.web.jpg`.
+- These are derivatives, not replacements for the originals. Keep original uploads intact.
+- No family photograph was included in this upload set; any previously supplied family photo must remain untouched.
+- Image integration into the deployed source is not yet complete. Do not mark photo replacement complete until the files are committed to the storefront repository, rendered at desktop/mobile sizes, and checked for correct crops and alt text.
