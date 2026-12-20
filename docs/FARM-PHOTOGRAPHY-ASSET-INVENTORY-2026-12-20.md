@@ -17,7 +17,9 @@ The following original user photographs were supplied in the current conversatio
 | `IMG_1002_Original.jpeg` | Single white chicken at coop entrance | Useful supporting farm-story image. |
 | `IMG_0027_Original.jpeg` | Chicks under warm brooder lighting | Useful chick-rearing / farm process story image; orange cast is authentic to the brooder lighting. |
 | `IMG_0026_Original.jpeg` | Group of broiler chickens in the coop | Strong farm-story image showing the flock. |
-| `IMG_0164_Original.jpeg` | Processed whole chickens, individually bagged | Strongest actual product evidence for the whole-chicken offer; use in the chicken product tile rather than a generic raw-chicken stock image. |
+| `IMG_0164_Original.jpeg` | Processed whole chickens, individually bagged | Authentic product evidence for the whole-chicken offer. |
+| `IMG_1039_Original.jpeg` | Close-up of three processed, bagged whole chickens | New close-up candidate for the chicken product tile; compare crop and clarity against IMG_0164 before choosing the primary. |
+| `HarbauerFam-27_Original.webp` | Family portrait | Personal family photograph. Preserve completely untouched; do not crop, retouch, color-correct, or place on the storefront unless the user explicitly asks. |
 | `IMG_5753_Original.jpeg` | Egg carton with eggs and branded label | Useful packaging / brand-detail image; preserve label details and avoid making claims not legible in the image. |
 
 ## Current recommended placements
@@ -36,5 +38,11 @@ The approved mockup shows a chicken among flowers for the hero and a harvest bas
 
 - The three initial web derivatives prepared for evaluation were resized to a maximum 1500px edge and saved as optimized progressive JPEGs (quality 82): `eggs.web.jpg`, `flock.web.jpg`, `chicken.web.jpg`.
 - These are derivatives, not replacements for the originals. Keep original uploads intact.
-- No family photograph was included in this upload set; any previously supplied family photo must remain untouched.
+- The family portrait `HarbauerFam-27_Original.webp` is now present in the current upload set. Preserve the original completely untouched and keep it out of the storefront unless explicitly requested.
 - Image integration into the deployed source is not yet complete. Do not mark photo replacement complete until the files are committed to the storefront repository, rendered at desktop/mobile sizes, and checked for correct crops and alt text.
+
+
+## Additional uploads received
+
+- `IMG_1039_Original.jpeg`: close-up of three processed, bagged whole chickens. This is a strong alternative chicken product image. Keep the original intact; compare it with `IMG_0164_Original.jpeg` before selecting the final tile image.
+- `HarbauerFam-27_Original.webp`: family portrait. This is personal family photography, not a farm product asset. It must remain completely untouched and should not be used in the storefront without explicit direction.
