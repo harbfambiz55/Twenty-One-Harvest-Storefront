@@ -18,6 +18,7 @@ const offerings = [
 export default function Home() {
   return (
     <main>
+      <a className="skip-link" href="#farmstand">Skip to farmstand offerings</a>
       <header className="site-header" id="top">
         <a className="wordmark" href="#top" aria-label="Twenty One Harvest Co. home">
           <span>TWENTY ONE</span>
@@ -42,9 +43,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="offerings section-wrap" id="farmstand">
+      <section className="offerings section-wrap" id="farmstand" aria-labelledby="farmstand-title">
         <div className="section-heading">
-          <div><p className="eyebrow">THE FARMSTAND</p><h2>Available from<br /><em>our farm.</em></h2></div>
+          <div><p className="eyebrow">THE FARMSTAND</p><h2 id="farmstand-title">Available from<br /><em>our farm.</em></h2></div>
           <p>Our offerings follow the rhythms of the farm. Please confirm availability and pickup arrangements before making the trip.</p>
         </div>
         <div className="offering-grid">
@@ -63,20 +64,20 @@ export default function Home() {
         <p className="availability-note">Eggs: farm pickup or local delivery to ZIP codes 89048 and 89060 for $5 per order. Whole chicken: farm pickup only.</p>
       </section>
 
-      <section className="farm-story" id="our-farm">
+      <section className="farm-story" id="our-farm" aria-labelledby="farm-story-title">
         <div className="farm-story-image" role="img" aria-label="Farm harvest basket photograph to be supplied from the approved farm photo collection" />
         <div className="farm-story-copy">
           <p className="eyebrow">OUR FARM</p>
-          <h2>A small, intentional farm.</h2>
+          <h2 id="farm-story-title">A small, intentional farm.</h2>
           <p>Twenty One Harvest Co. is shaped by the everyday work of caring for our animals, growing herbs and seasonal food, and making thoughtful use of what the farm provides.</p>
           <p>We believe in resourcefulness, good stewardship, and sharing what we grow and raise.</p>
           <a className="text-link" href="#contact">Connect with the farm <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
-      <section className="pickup-strip" id="contact">
+      <section className="pickup-strip" id="contact" aria-labelledby="contact-title">
         <p className="eyebrow">PICKUP & QUESTIONS</p>
-        <h2>Contact the farm.</h2>
+        <h2 id="contact-title">Contact the farm.</h2>
         <p>Farm pickup is in Pahrump, Nevada. Please confirm availability and arrangements before visiting.</p>
         <a className="button-link" href="mailto:hello@twentyoneharvestco.com">Email Twenty One Harvest Co.</a>
       </section>
