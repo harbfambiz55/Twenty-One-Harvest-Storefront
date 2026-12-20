@@ -45,4 +45,14 @@ Reviewed `src/app/page.tsx` and `src/app/globals.css`.
 
 ## Next implementation priority
 
-After the approved photography and headline are supplied, complete authenticated visual QA and replace placeholders without changing layout. In parallel, prepare a safe Shopify product-data/checkout integration plan that keeps the existing Shopify catalog authoritative and does not expose private credentials in client code.
+After the approved original photography is supplied, complete authenticated visual QA and replace placeholders without changing layout. The approved hero headline is now in the homepage source. In parallel, prepare a safe Shopify product-data/checkout integration plan that keeps the existing Shopify catalog authoritative and does not expose private credentials in client code.
+
+
+## Approved headline implementation update
+
+- User-approved hero headline: “Rooted in the desert. Grown with purpose.”
+- Added supporting copy describing the small desert herbal farm, herbs and seasonal produce, fresh eggs, and organically fed farm-raised chicken.
+- Updated chicken offering description to reflect organically fed whole chickens.
+- Replaced the previous unapproved Our Farm headline with “A small, intentional farm.”
+- Added responsive-safe hero supporting-copy styling without changing the approved composition or palette.
+- Original hero, egg, chicken, and harvest photos are still pending; CSS placeholder backgrounds remain and must be replaced with the user's approved originals.
