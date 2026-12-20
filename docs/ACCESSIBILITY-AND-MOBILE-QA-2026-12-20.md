@@ -2,7 +2,7 @@
 
 Date: 2026-12-20
 
-## Changes implemented
+## Accessibility and responsive changes
 
 - Added a keyboard-visible skip link to move directly to the Farmstand section.
 - Added a consistent high-visibility keyboard focus indicator for links and other focusable controls.
@@ -14,27 +14,27 @@ Date: 2026-12-20
 
 - Source changes are committed to the connected GitHub main branch.
 - Vercel deployment `dpl_DC9sp3yvWXgSVmboCZYQzTwxXeF1` for commit `bea53332342ffbd9a74b9e5c35c07f58a3bbc63a` was confirmed READY.
-- A subsequent documentation-only commit was also submitted to Vercel; its final build state must be checked separately.
-- Automated browser-based viewport and keyboard interaction testing has not been performed; those checks remain outstanding.
+- Later documentation-only commits are tracked separately; the latest deployment must be checked before considering that revision verified.
+- Automated browser-based viewport and keyboard interaction testing has not yet been performed.
 
-## Photo upload discovery
+## Farm photo upload and destination
 
-The four optimized WebP photographs have now been confirmed in the repository root, added by commit `fd659c1c6dd3556d42f34146984b59dd94295ae2`:
+The four optimized WebP photographs were confirmed in the repository root by upload commit `fd659c1c6dd3556d42f34146984b59dd94295ae2`:
 
 - `/eggs.webp`
 - `/farm-chicks.webp`
 - `/hero-flock.webp`
 - `/whole-chicken.webp`
 
-They are valid repository assets, but they are not yet in Next.js's static public directory. Next.js serves static public assets from `public/`; therefore the homepage cannot safely reference these root-level paths as public image URLs. The current hero, product, and farm-story image areas remain placeholders until the files are relocated to `public/images/`.
+A destination directory has now been created and committed at `public/images/` (commit `1c6e33429a997451d31a7e658629c5fab37f9853`). The existing photos remain in the root; they have not yet been moved or copied into the destination. Until then, the homepage image areas remain placeholders.
 
 ## Remaining limitations
 
-- Original photographs are uploaded but not yet served by the storefront because they are in the repository root rather than `public/images/`.
+- The four original photos are uploaded but not yet available at the Next.js public asset paths.
 - Keyboard focus and mobile navigation behavior have not yet been manually exercised in a browser at multiple viewport sizes.
 - Checkout and pickup scheduling are not connected to this preview.
 - The preview remains protected by Vercel authentication and is not a public storefront.
 
 ## Next priority
 
-Relocate the four existing WebP files into `public/images/` without changing their image contents, then connect them to the approved homepage sections and verify image loading, crop behavior, contrast, and mobile layout. If direct repository relocation is not available through the current integration, create the destination directory and upload the four existing files there through GitHub's web interface. Do not publish the Shopify theme, activate draft products, or remove preview protection without explicit approval.
+Place the four existing WebP files into `public/images/` without changing their contents, then wire them into the approved homepage sections and test image loading, crop behavior, contrast, and mobile layout. Do not publish the Shopify theme, activate draft products, or remove preview protection without explicit approval.
