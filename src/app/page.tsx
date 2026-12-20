@@ -4,23 +4,21 @@ const offerings = [
     name: 'Farm Fresh Eggs',
     description: 'Fresh eggs from our farm, available by the dozen or in an 18-pack.',
     price: '$6 / dozen · $10 / 18-pack',
-    availability: 'Confirm availability',
-    href: '#farmstand',
+    availability: 'Availability confirmed before pickup',
   },
   {
     number: '02',
     name: 'Whole Farm-Raised Chicken',
     description: 'Whole chickens offered by pre-order, with final weight confirmed after harvest.',
     price: '$10 deposit · $6.99/lb at harvest',
-    availability: 'Pre-order information',
-    href: '#farmstand',
+    availability: 'Pre-order',
   },
 ];
 
 export default function Home() {
   return (
     <main>
-      <header className="site-header">
+      <header className="site-header" id="top">
         <a className="wordmark" href="#top" aria-label="Twenty One Harvest Co. home">
           <span>TWENTY ONE</span>
           <span>HARVEST CO.</span>
@@ -34,56 +32,52 @@ export default function Home() {
         </nav>
       </header>
 
-      <section className="hero" id="top" aria-labelledby="hero-title">
-        <div className="hero-art" role="img" aria-label="A place reserved for the farm's authentic chicken and flowers photograph">
-          <div className="image-note">A little more of the good things</div>
-        </div>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-photo" role="img" aria-label="Farm chicken and flowers photograph to be supplied from the approved farm photo collection" />
         <div className="hero-copy">
-          <p className="eyebrow">FROM OUR FARM TO YOUR TABLE</p>
-          <h1 id="hero-title">Raised with care.<br /><em>Shared with you.</em></h1>
-          <p>Thoughtful farmstand offerings, rooted in the everyday work of caring for the land and the animals who call it home.</p>
-          <a className="text-link" href="#farmstand">Explore the farmstand <span aria-hidden="true">↗</span></a>
+          <p className="eyebrow">TWENTY ONE HARVEST CO.</p>
+          <h1 id="hero-title">From our farm<br />to your table.</h1>
+          <a className="text-link" href="#farmstand">Visit the farmstand <span aria-hidden="true">↗</span></a>
         </div>
-        <span className="hero-index">01 — THE FARMSTAND</span>
       </section>
 
       <section className="offerings section-wrap" id="farmstand">
         <div className="section-heading">
-          <div><p className="eyebrow">THE FARMSTAND</p><h2>Good things,<br /><em>grown and raised.</em></h2></div>
-          <p>Our offerings follow the rhythms of the farm. Check in for current availability before making the trip.</p>
+          <div><p className="eyebrow">THE FARMSTAND</p><h2>Available from<br /><em>our farm.</em></h2></div>
+          <p>Our offerings follow the rhythms of the farm. Please confirm availability and pickup arrangements before making the trip.</p>
         </div>
         <div className="offering-grid">
           {offerings.map((item) => (
             <article className="offering-card" key={item.number}>
-              <div className="offering-image" aria-hidden="true"><span>{item.number}</span></div>
+              <div className={`offering-image offering-image-${item.number}`} role="img" aria-label={item.number === '01' ? 'Farm fresh eggs photograph to be supplied from the approved farm photo collection' : 'Whole farm-raised chicken photograph to be supplied from the approved farm photo collection'} />
               <div className="offering-details">
                 <p className="eyebrow">{item.availability}</p>
                 <h3>{item.name}</h3>
                 <p>{item.description}</p>
-                <div className="offering-bottom"><strong>{item.price}</strong><a href={item.href} aria-label={`Learn about ${item.name}`}>Learn more ↗</a></div>
+                <div className="offering-bottom"><strong>{item.price}</strong><a href="#contact" aria-label={`Ask about ${item.name}`}>Ask about this ↗</a></div>
               </div>
             </article>
           ))}
         </div>
-        <p className="availability-note">Availability and pickup arrangements are confirmed before travel. Eggs are available for farm pickup or local delivery in eligible ZIP codes. Whole chicken is farm pickup only.</p>
+        <p className="availability-note">Eggs: farm pickup or local delivery to ZIP codes 89048 and 89060 for $5 per order. Whole chicken: farm pickup only.</p>
       </section>
 
       <section className="farm-story" id="our-farm">
-        <div className="farm-story-image" role="img" aria-label="A place reserved for an authentic farm harvest photograph"><span>OUR FARM / 02</span></div>
+        <div className="farm-story-image" role="img" aria-label="Farm harvest basket photograph to be supplied from the approved farm photo collection" />
         <div className="farm-story-copy">
-          <p className="eyebrow">A LITTLE ABOUT US</p>
-          <h2>Care in the<br /><em>everyday things.</em></h2>
-          <p>Twenty One Harvest Co. is built around the simple, meaningful work of raising animals well, growing herbs and seasonal food, and making thoughtful use of what the farm provides.</p>
-          <p>We believe a good farm is shaped by attention, resourcefulness, and care — one ordinary day at a time.</p>
-          <a className="text-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+          <p className="eyebrow">OUR FARM</p>
+          <h2>Rooted in care.<br /><em>Made with intention.</em></h2>
+          <p>Twenty One Harvest Co. is shaped by the everyday work of caring for our animals, growing herbs and seasonal food, and making thoughtful use of what the farm provides.</p>
+          <p>We believe in resourcefulness, good stewardship, and sharing what we grow and raise.</p>
+          <a className="text-link" href="#contact">Connect with the farm <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
       <section className="pickup-strip" id="contact">
         <p className="eyebrow">PICKUP & QUESTIONS</p>
-        <h2>Let’s stay connected.</h2>
-        <p>Our farm pickup location is in Pahrump, Nevada. Please confirm availability and arrangements before visiting.</p>
-        <a className="button-link" href="mailto:hello@twentyoneharvestco.com">Contact the farm</a>
+        <h2>Contact the farm.</h2>
+        <p>Farm pickup is in Pahrump, Nevada. Please confirm availability and arrangements before visiting.</p>
+        <a className="button-link" href="mailto:hello@twentyoneharvestco.com">Email Twenty One Harvest Co.</a>
       </section>
 
       <footer><a className="footer-mark" href="#top">TWENTY ONE HARVEST CO.</a><span>Grown and raised with care.</span><span>© {new Date().getFullYear()} Twenty One Harvest Co.</span></footer>
