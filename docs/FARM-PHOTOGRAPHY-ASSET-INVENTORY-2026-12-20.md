@@ -39,10 +39,20 @@ The approved mockup shows a chicken among flowers for the hero and a harvest bas
 - The three initial web derivatives prepared for evaluation were resized to a maximum 1500px edge and saved as optimized progressive JPEGs (quality 82): `eggs.web.jpg`, `flock.web.jpg`, `chicken.web.jpg`.
 - These are derivatives, not replacements for the originals. Keep original uploads intact.
 - The family portrait `HarbauerFam-27_Original.webp` is now present in the current upload set. Preserve the original completely untouched and keep it out of the storefront unless explicitly requested.
-- Image integration into the deployed source is not yet complete. Do not mark photo replacement complete until the files are committed to the storefront repository, rendered at desktop/mobile sizes, and checked for correct crops and alt text.
+- Image integration into the deployed source is not yet complete. The optimized WebP derivatives have been prepared in the working files package, but they are not yet committed to the storefront repository. Do not mark photo replacement complete until the binary assets are in the repository, rendered at desktop/mobile sizes, and checked for correct crops and alt text.
 
 
 ## Additional uploads received
 
 - `IMG_1039_Original.jpeg`: close-up of three processed, bagged whole chickens. This is a strong alternative chicken product image. Keep the original intact; compare it with `IMG_0164_Original.jpeg` before selecting the final tile image.
 - `HarbauerFam-27_Original.webp`: family portrait. This is personal family photography, not a farm product asset. It must remain completely untouched and should not be used in the storefront without explicit direction.
+
+
+## Current implementation checkpoint
+
+- Optimized WebP derivatives prepared for egg product, whole-chicken product, farm flock, and farm chicks.
+- A contact sheet and asset README are included in the downloadable working package for review.
+- Verified local derivative dimensions: eggs 1152×1536; whole chicken close-up 1536×1152; farm flock 1152×1536; farm chicks 909×1600.
+- The optimized derivatives are separate from and do not overwrite the original uploaded photos.
+- The current Next.js page still has CSS placeholder backgrounds. The next technical step is to add the WebP binaries to the Git repository and update the image elements/CSS to use them, then verify the Vercel build and desktop/mobile presentation.
+- Do not include the family portrait in the public asset bundle or storefront. It remains a protected personal asset and is excluded from the photo package.
