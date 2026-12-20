@@ -12,9 +12,21 @@ Date: 2026-12-20
 
 ## Verification
 
-- Source changes committed to the connected GitHub main branch.
-- The preceding production build was confirmed READY, with Next.js compilation, linting/type validation, and static page generation successful.
-- The new changes trigger a fresh Vercel deployment; final verification is pending that deployment's build logs and READY state.
+- Source changes are committed to the connected GitHub main branch.
+- Vercel deployment `dpl_DC9sp3yvWXgSVmboCZYQzTwxXeF1` for commit `bea53332342ffbd9a74b9e5c35c07f58a3bbc63a` is confirmed READY.
+- The deployment record confirms the Next.js project completed deployment successfully.
+- Automated browser-based viewport and keyboard interaction testing has not been performed; those checks remain outstanding.
+
+## Photo integration check
+
+The expected image paths were checked on the GitHub main branch and are not present:
+
+- `public/images/hero-flock.webp`
+- `public/images/eggs.webp`
+- `public/images/whole-chicken.webp`
+- `public/images/farm-chicks.webp`
+
+The homepage still uses intentional CSS placeholders for its hero, egg, chicken, and farm-story image areas. The optimized image package is ready, but the actual image files have not yet been committed to the repository at the paths above. Do not switch the page to image URLs until those files are confirmed.
 
 ## Remaining limitations
 
@@ -25,4 +37,4 @@ Date: 2026-12-20
 
 ## Next priority
 
-Integrate the approved original farm photographs into the preview, then run visual checks at desktop and mobile sizes. Do not publish the Shopify theme, activate draft products, or remove preview protection without explicit approval.
+Complete original farm-photo integration as soon as the four optimized WebP files are available in `public/images/`, then verify image loading, crop behavior, contrast, and mobile layout. After that, perform a focused desktop/mobile browser QA pass. Do not publish the Shopify theme, activate draft products, or remove preview protection without explicit approval.
