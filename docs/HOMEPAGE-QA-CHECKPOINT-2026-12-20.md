@@ -56,3 +56,12 @@ After the approved original photography is supplied, complete authenticated visu
 - Replaced the previous unapproved Our Farm headline with “A small, intentional farm.”
 - Added responsive-safe hero supporting-copy styling without changing the approved composition or palette.
 - Original hero, egg, chicken, and harvest photos are still pending; CSS placeholder backgrounds remain and must be replaced with the user's approved originals.
+
+
+## Metadata and preview-indexing update
+
+- Added descriptive page metadata aligned with the approved headline and the farm's actual offering: a small desert herbal farm, herbs and seasonal produce, fresh eggs, and organically fed farm-raised chicken.
+- Added Open Graph and Twitter summary metadata for consistent link previews.
+- Set `robots.index=false` and `robots.follow=false` while this separate storefront is still a protected development preview and is not approved for public launch.
+- Removed an initially considered canonical base URL rather than assume the public domain. Set canonical metadata only after the intended domain is confirmed.
+- No Shopify product status, pricing, inventory, theme publication, or domain settings were changed.
