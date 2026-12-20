@@ -9,7 +9,7 @@ const offerings = [
   {
     number: '02',
     name: 'Whole Farm-Raised Chicken',
-    description: 'Whole chickens offered by pre-order, with final weight confirmed after harvest.',
+    description: 'Organically fed, whole farm-raised chickens offered by pre-order, with final weight confirmed after harvest.',
     price: '$10 deposit · $6.99/lb at harvest',
     availability: 'Pre-order',
   },
@@ -36,7 +36,8 @@ export default function Home() {
         <div className="hero-photo" role="img" aria-label="Farm chicken and flowers photograph to be supplied from the approved farm photo collection" />
         <div className="hero-copy">
           <p className="eyebrow">TWENTY ONE HARVEST CO.</p>
-          <h1 id="hero-title">From our farm<br />to your table.</h1>
+          <h1 id="hero-title">Rooted in the desert.<br />Grown with purpose.</h1>
+          <p className="hero-description">A small herbal farm growing herbs and seasonal produce, with fresh eggs and organically fed, farm-raised chicken.</p>
           <a className="text-link" href="#farmstand">Visit the farmstand <span aria-hidden="true">↗</span></a>
         </div>
       </section>
@@ -66,7 +67,7 @@ export default function Home() {
         <div className="farm-story-image" role="img" aria-label="Farm harvest basket photograph to be supplied from the approved farm photo collection" />
         <div className="farm-story-copy">
           <p className="eyebrow">OUR FARM</p>
-          <h2>Rooted in care.<br /><em>Made with intention.</em></h2>
+          <h2>A small, intentional farm.</h2>
           <p>Twenty One Harvest Co. is shaped by the everyday work of caring for our animals, growing herbs and seasonal food, and making thoughtful use of what the farm provides.</p>
           <p>We believe in resourcefulness, good stewardship, and sharing what we grow and raise.</p>
           <a className="text-link" href="#contact">Connect with the farm <span aria-hidden="true">↗</span></a>
