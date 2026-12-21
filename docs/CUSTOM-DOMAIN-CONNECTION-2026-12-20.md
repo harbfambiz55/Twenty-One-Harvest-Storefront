@@ -4,57 +4,54 @@ Date: 2026-12-20
 
 ## Vercel project association
 
-The domain `twentyoneharvestco.com` was added to the Twenty One Harvest Co. Vercel project:
+Both domains are attached to the Twenty One Harvest Co. Vercel project:
 
 - Project: `twenty-one-harvest-storefront-git`
 - Project ID: `prj_pF5x9QPPl0aAwsJclygV2vkEhLDP`
-- Team: `team_8s9KZRoKSeYFeEEQ9G4MZxpC`
+- Apex: `twentyoneharvestco.com`
+- WWW: `www.twentyoneharvestco.com`
 
-Vercel's project-domain readback returned `verified: true`. This verifies the domain association/ownership challenge state reported by Vercel; it does not prove that public DNS currently routes correctly.
+Vercel project-domain readback reports `verified: true` for both domains.
 
-## Current DNS configuration returned by Vercel
+## DNS records verified by Vercel
 
-DNS service type: external.
-Nameservers returned:
-- `ns11.zns-53.com`
-- `ns31.zns-53.com`
-- `ns21.zns-53.net`
-- `ns41.zns-53.net`
-
-Vercel returned `misconfigured: true`, no conflicts, and these recommended values:
+Zoho Domains is the authoritative DNS provider. The user saved these website records in the existing Zoho DNS zone:
 
 | Record | Host | Value |
 |---|---|---|
 | A | `@` | `216.198.79.1` |
 | A | `@` | `64.29.17.1` |
-| CNAME | `www` | `774320496d7af61d.vercel-dns-017.com.` |
+| CNAME | `www` | `774320496d7af61d.vercel-dns-017.com` |
 
-Vercel also returned legacy/alternate recommendations at lower priority:
-- A: `76.76.21.21`
-- CNAME: `cname.vercel-dns.com.`
+Read-only Vercel DNS configuration checks returned:
 
-Use the current rank-1 recommendations unless Vercel later returns different instructions. Do not add the alternate records as duplicates without checking the live DNS state.
+- Apex: `misconfigured: false`, `conflicts: []`, A values exactly match the recommended rank-1 pair.
+- WWW: `misconfigured: false`, `conflicts: []`, CNAME exactly matches the recommended rank-1 target.
+- Nameservers remain Zoho's existing nameservers: `ns11.zns-53.com`, `ns31.zns-53.com`, `ns21.zns-53.net`, `ns41.zns-53.net`.
 
-## DNS safety requirements
+## Email/DNS preservation
 
-Before editing records in Zoho Domains:
-1. Inspect the existing zone and preserve all email-related records, including MX, SPF, DKIM and DMARC.
-2. Inspect existing A/AAAA/CNAME records for the apex and `www`. Remove or replace only conflicting web-host records when the intended change is confirmed.
-3. Do not change nameservers. The domain is using external DNS and the Vercel response lists Zoho-style nameservers; changing nameservers would require recreating the full zone, including email records.
-4. Do not use Vercel's replace-domain-DNS-records operation: it can overwrite the zone and disrupt mail.
-5. After updating DNS in Zoho, recheck Vercel domain configuration and test both apex and `www` over public HTTPS.
+The Zoho DNS screenshot after saving the website records showed the existing email records still present:
 
-## Current status
+- MX: `mx3.zoho.com`, `mx2.zoho.com`, `mx.zoho.com`.
+- Root TXT entries include Zoho verification, SPF, and DMARC.
+- Dedicated `_dmarc` TXT record.
+- `zoho._domainkey` DKIM TXT record.
 
-- Domain added to Vercel project: complete.
-- Vercel project-domain association reports verified: complete.
-- DNS routing: not yet verified; Vercel reports misconfigured.
-- Zoho DNS zone: not inspected or changed in this session.
-- Email records: untouched.
-- Public site behavior over the custom domain: not yet tested.
-- Latest deployment: READY, but the project still reports `live: false`; latest source commit needs confirmation before public launch.
-- SSO protection remains enabled for deployment URLs except custom domains. The custom domain should be tested after DNS is corrected; do not disable SSO globally as a workaround.
+No email records or nameservers were changed. Do not replace the DNS zone or use a full-zone replacement operation.
 
-## Next action
+## Public serving status and remaining verification
 
-Review the Zoho DNS zone and make only the required web-host record changes while preserving email records. Then revalidate the domain in Vercel and test the current deployment through the custom domain.
+- Apex and WWW project association: complete and verified by Vercel.
+- Apex and WWW DNS configuration: complete and Vercel reports correctly configured.
+- Public HTTPS response and storefront rendering: not independently confirmed. Web open attempts for both custom domains and the deployment URL returned inaccessible/internal errors, which is not sufficient evidence of a successful browser response.
+- Vercel project's latest production deployment remains READY but is built from commit `637ae9fe0ac1fc7ba17c66f38641e769f4e9cf35` ("Add confirmed farm pickup hours").
+- Repository HEAD is newer: `3abed08dc8fa6743eb8b449a0a2bcfc840d61014` ("Document Zoho domain connection and DNS requirements"). Therefore, latest source is not yet represented in the current production deployment.
+- Vercel project `live` was previously read as `false`. SSO remains enabled for deployment URLs except custom domains; no global SSO setting was changed.
+
+## Next actions
+
+1. Confirm HTTPS and page rendering for apex and WWW using a normal browser session.
+2. Confirm canonical redirect behavior between apex and WWW; configure a single canonical host only after deciding which URL should be primary.
+3. Resolve the deployment freshness gap. Do not change SSO, billing, or publication/access settings without authorization. A previous manual deployment attempt returned HTTP 402 due to the Vercel free-tier daily deployment limit; do not repeatedly retry while blocked.
+4. After deployment, repeat public HTTPS, mobile layout, product, and checkout-path smoke tests. Do not place a real order or publish unapproved products.
