@@ -62,3 +62,19 @@ The approved mockup shows a chicken among flowers for the hero and a harvest bas
 
 - The newly uploaded `IMG_0026_Original(1).jpeg` is byte-for-byte identical to the previously catalogued `IMG_0026_Original.jpeg` (SHA-256: `c6e6bdd4e8efe644a6ce38310caa3e4bcdf64416ea8af62b32095fcd27e0eccd`). It is the same authentic flock photograph, not a new distinct image.
 - The existing cleaned website photo set includes `twenty-one-harvest-co-farm-chickens-coop.webp` and `twenty-one-harvest-co-farm-flock.webp`, so the earlier cleaned/optimized work should be reused rather than repeated.
+
+
+## GitHub integration checkpoint — 2026-12-20
+
+Inspected the live `public/images` directory on the repository's `main` branch. The following unique image assets are present:
+
+- `Sunlit White Chickens in the Coop.png` — hero image; integrated.
+- `twenty-one-harvest-fresh-farm-eggs-neutral-background.webp` — egg product panel; integrated.
+- `a_richly_detailed_sunlit_rustic_still_life_scene.png` — desert harvest image for Our Farm; integrated.
+- `a_crisp_natural_light_high_resolution_farmyard_c.png` — duplicate alias of the hero file (same Git blob SHA); not referenced separately.
+
+The CSS now points the desktop and mobile hero to the uploaded coop photo, the egg card to the uploaded egg photo, and the Our Farm image to the uploaded desert harvest image. Hero text was changed to the cream palette for contrast against the photograph.
+
+**Remaining image dependency:** the current `public/images` directory does not contain a distinct processed/packaged whole-chicken product photo. The chicken product panel therefore remains a neutral placeholder rather than reusing an inappropriate egg, harvest, or live-flock image. Add the packaged chicken image to `public/images` when ready; then wire it to `.offering-image-02`.
+
+No family photo was added to the storefront.
