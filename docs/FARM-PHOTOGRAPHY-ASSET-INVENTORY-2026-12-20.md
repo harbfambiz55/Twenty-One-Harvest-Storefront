@@ -78,3 +78,6 @@ The CSS now points the desktop and mobile hero to the uploaded coop photo, the e
 **Remaining image dependency:** the current `public/images` directory does not contain a distinct processed/packaged whole-chicken product photo. The chicken product panel therefore remains a neutral placeholder rather than reusing an inappropriate egg, harvest, or live-flock image. Add the packaged chicken image to `public/images` when ready; then wire it to `.offering-image-02`.
 
 No family photo was added to the storefront.
+
+- Updated homepage image accessibility descriptions to identify the actual coop chickens, eggs, and desert harvest; the missing chicken product image is explicitly identified as pending rather than described as present.
+- Source verification passed for all three CSS image references and updated accessibility descriptions. A Vercel deployment for the current source commit has not yet appeared in deployment history, so hosted visual QA/build status remains pending.
