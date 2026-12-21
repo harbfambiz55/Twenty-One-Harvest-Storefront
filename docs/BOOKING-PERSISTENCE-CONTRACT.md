@@ -20,7 +20,7 @@ The SQL migration in `supabase/migrations/202612210001_pickup_booking_persistenc
 
 The caller must authenticate the customer or verify a short-lived, order-scoped signed token; derive order/task identity from trusted Shopify data; validate federal/custom blackout dates and local pickup hours; and invoke the booking function in a transaction. Do not accept browser-supplied order IDs as proof of ownership.
 
-The migration intentionally does not define capacity values, public access grants, RLS policies, customer identity mapping, webhook verification, calendar synchronization, or notifications. These depend on the approved backend and operating policy. Do not expose these functions to anonymous clients. Review grants and RLS before any production use.
+The migration intentionally does not define capacity values, service-role grants, RLS policies, customer identity mapping, webhook verification, calendar synchronization, or notifications. It explicitly revokes `PUBLIC` access from the schema, tables, and both RPC functions because PostgreSQL grants `EXECUTE` on newly created functions to `PUBLIC` by default. A future dedicated backend must grant only the minimum required privileges to its trusted server-side role; do not grant these functions to anonymous or browser-facing roles. Review grants and RLS before any production use.
 
 Capacity rows must be provisioned by an authorized operator. No default capacity is assumed. Cancellation releases capacity because only pending/confirmed rows count. A production policy should decide whether pending bookings expire and how that expiry is processed.
 
