@@ -52,7 +52,7 @@ export default function Home() {
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-photo" role="img" aria-label="Seasonal garden produce, herbs and farm harvest arranged in warm natural light" />
+        <div className="hero-photo" role="img" aria-label="Garden harvest of apples, peaches, tomatillos and fresh herbs arranged at sunset" />
         <div className="hero-copy">
           <p className="eyebrow">TWENTY ONE HARVEST CO.</p>
           <h1 id="hero-title">Rooted in the desert.<br />Grown with purpose.</h1>
@@ -83,7 +83,7 @@ export default function Home() {
       </section>
 
       <section className="farm-story" id="our-farm" aria-labelledby="farm-story-title">
-        <div className="farm-story-image" role="img" aria-label="White chickens standing in their sunlit farm coop" />
+        <div className="farm-story-image" role="img" aria-label="The Twenty One Harvest Co. family together outdoors in a pine forest" />
         <div className="farm-story-copy">
           <p className="eyebrow">OUR FARM</p>
           <h2 id="farm-story-title">A small, intentional farm.</h2>
