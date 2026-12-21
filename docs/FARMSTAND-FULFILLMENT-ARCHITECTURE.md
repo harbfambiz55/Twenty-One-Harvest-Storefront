@@ -51,3 +51,11 @@ The hours are approved operating windows, not a live appointment calendar. Slot 
 Run `npm run test:fulfillment`. The test covers egg-only, chicken-only, mixed orders, repeated-line aggregation, correct booking stages, allowed fulfillment methods, invalid inputs, and all seven confirmed pickup-hour windows.
 
 No Shopify product status, price, inventory, delivery or pickup settings, calendar availability, theme publication, or customer notifications were changed.
+
+## Pickup-slot validation foundation
+
+`src/lib/pickup-slot-validation.mjs` adds a side-effect-free validator for a proposed appointment. It checks the requested local date/time against the confirmed weekday/weekend operating windows, requires an explicit slot duration and remaining capacity, and rejects blackout dates and fully booked slots.
+
+No slot duration, per-slot capacity, lead time, or blackout dates are hard-coded. Those values are deliberately required from a future booking configuration. The validator is not a calendar, does not reserve capacity, and must not be used as a substitute for an atomic booking operation in a backend.
+
+The test fixture exercises valid weekday/weekend appointments, opening/closing boundaries, blackout dates, zero capacity, malformed dates, missing duration, and invalid time strings.
