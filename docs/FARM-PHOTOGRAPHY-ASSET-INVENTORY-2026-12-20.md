@@ -56,3 +56,10 @@ The latest existing Vercel READY deployment inspected during this checkpoint was
 A manual deployment was attempted for commit `fb75a3efec433666609f11573d4189f94ccbc6b4`. Vercel returned HTTP 402 because the daily deployment API quota had been exceeded (retry indicated after 24 hours). No billing, protection, project, or Shopify settings were changed.
 
 **Status:** source integration and repository asset-reference checks are complete. Hosted build verification and rendered desktop/mobile visual QA remain blocked until Vercel accepts a new deployment. Do not describe hosted visual QA as passed until the current commit is deployed and the rendered page is inspected.
+
+
+## Automated asset regression check — 2026-12-21
+
+Added `scripts/verify-storefront-assets.mjs` and the package command `npm run test:assets`. The check validates that every local image URL referenced by the global stylesheet resolves to a filename in `public/images`, checks the key hero/chicken accessible descriptions, and fails if the protected family portrait is placed in the public image directory.
+
+The script and package command are committed. The current connected GitHub/Vercel tools do not provide a repository shell, and Vercel's deployment API quota is currently blocking builds; therefore the new npm test has **not yet been executed in the project runtime**. Its expected checks were cross-checked against the current GitHub source and image directory listing. Run `npm run test:assets` in the project environment when available, then complete the hosted build and responsive visual QA.
