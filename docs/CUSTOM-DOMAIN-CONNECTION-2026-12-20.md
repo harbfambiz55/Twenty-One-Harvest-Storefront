@@ -88,3 +88,10 @@ On 2026-12-21 the owner uploaded the two approved image assets to `public/images
 The chicken-coop image remains in the repository for possible use elsewhere. The homepage hero and Our Farm accessibility descriptions were updated. The asset verification script now checks both named image files and their intended descriptive labels. Source commits: `b3bbaab521af2f651bbf979190eb0cba8359f0a6`, `e8f47c1bf24ae05e898971d130a1d8254ed463f0`, and `2dd4ced5f06b22ff973d3af1825e3f6d01b85b64`.
 
 **Validation status:** uploaded assets confirmed in GitHub; CSS and component references updated; automated CI and Vercel preview/production deployment are pending verification. No live deployment is claimed until a successful deployment containing these commits is confirmed.
+
+
+## Follow-up — hero readability and family portrait framing
+
+On 2026-12-21, the hero heading and supporting copy were changed to a warm near-white (#FFFDF6) with a subtle text shadow and stronger supporting-copy weight/size so the words remain legible over the harvest photograph. The Our Farm family photo now uses `background-size: contain`, centered against the sage section background, so the complete portrait is visible instead of cropping heads. Mobile inherits the same no-crop image sizing. The asset verification script now asserts the light hero text treatment and contain framing. Commit: `3dcbf762e6439af8d7649fd3fcf35c37d331e8c7`.
+
+**Validation status:** source and regression assertions committed; CI and Vercel preview deployment pending. Confirm visual result on desktop and mobile after deployment.
