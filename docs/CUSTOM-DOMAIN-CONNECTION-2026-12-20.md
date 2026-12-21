@@ -95,3 +95,10 @@ The chicken-coop image remains in the repository for possible use elsewhere. The
 On 2026-12-21, the hero heading and supporting copy were changed to a warm near-white (#FFFDF6) with a subtle text shadow and stronger supporting-copy weight/size so the words remain legible over the harvest photograph. The Our Farm family photo now uses `background-size: contain`, centered against the sage section background, so the complete portrait is visible instead of cropping heads. Mobile inherits the same no-crop image sizing. The asset verification script now asserts the light hero text treatment and contain framing. Commit: `3dcbf762e6439af8d7649fd3fcf35c37d331e8c7`.
 
 **Validation status:** source and regression assertions committed; CI and Vercel preview deployment pending. Confirm visual result on desktop and mobile after deployment.
+
+
+## Follow-up — hero scale and integrated family-photo layout
+
+On 2026-12-21, the hero harvest photograph was reframed to show more of the full composition: desktop uses a slightly reduced image scale with a matching warm neutral backdrop, while mobile uses a height-fitted centered image. The Our Farm section was reshaped into a padded editorial split layout. The original family photograph is now contained within a cream frame with a restrained shadow, and the copy sits alongside it with more breathing room. On mobile the section stacks cleanly, keeping the full family image visible above the story copy. The source image remains untouched. The asset regression script now checks the revised desktop/mobile hero framing and the framed, no-crop family layout. Source commits: `40c3b6de1759ddc9b7b216b8c8b762a1adcaeca8` and `6f985a46b8e9ba274ff9146234a73de1673e028f`.
+
+**Validation status:** source and regression assertions are committed. CI and Vercel deployment/visual verification are pending; no live visual result is claimed until the matching deployment is ready and checked.
