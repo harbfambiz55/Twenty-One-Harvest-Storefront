@@ -29,7 +29,7 @@ try {
     await client.connect();
     const key = `farm-pickup:${encodeURIComponent(orderId)}:${encodeURIComponent(taskId)}`;
     const result = await client.query(
-      'select (farmstand.create_or_get_egg_pickup_booking($1, $2, $3, $4, $5)).*',
+      'select * from farmstand.create_or_get_egg_pickup_booking($1, $2, $3, $4, $5)',
       [orderId, taskId, slotDate, slotTime, key],
     );
     return result.rows[0];
@@ -66,7 +66,7 @@ try {
   // Lifecycle versioning, cancellation reason, and terminal-state behavior.
   const bookingId = sameRetry[0].id;
   const transitioned = await admin.query(
-    "select (farmstand.transition_pickup_booking($1, 1, 'confirmed')).*",
+    "select * from farmstand.transition_pickup_booking($1, 1, 'confirmed')",
     [bookingId],
   );
   assert.equal(transitioned.rows[0].status, 'confirmed');
@@ -86,7 +86,7 @@ try {
   );
 
   const cancelled = await admin.query(
-    "select (farmstand.transition_pickup_booking($1, 2, 'cancelled', 'Customer request')).*",
+    "select * from farmstand.transition_pickup_booking($1, 2, 'cancelled', 'Customer request')",
     [bookingId],
   );
   assert.equal(cancelled.rows[0].status, 'cancelled');
