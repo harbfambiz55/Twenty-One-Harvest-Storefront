@@ -3,7 +3,7 @@ import { FARM_PICKUP_HOURS } from './fulfillment-plan.mjs';
 const DAY_KEYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 
 function minutes(value) {
-  if (typeof value !== 'string' || !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(value)) {
+  if (typeof value !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) {
     throw new TypeError('Time must use 24-hour HH:MM format.');
   }
   const [hours, mins] = value.split(':').map(Number);
@@ -74,7 +74,7 @@ export function getUSFederalHolidayDates(year) {
  * Pickup visits must be 1–4 minutes; capacity remains an explicit input.
  */
 export function validatePickupSlot({ date, startTime, durationMinutes, remainingCapacity, blackoutDates = [] }) {
-  if (typeof date !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) {
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw new TypeError('Date must use YYYY-MM-DD format.');
   }
   const parsed = new Date(date + 'T12:00:00Z');
@@ -124,7 +124,7 @@ export function generatePickupStartTimes({ date, durationMinutes, blackoutDates 
     throw new TypeError('blackoutDates must be an array of date strings.');
   }
   const parsed = new Date(date + 'T12:00:00Z');
-  if (typeof date !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)
     || Number.isNaN(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== date) {
     throw new TypeError('Date must be a valid YYYY-MM-DD calendar date.');
   }
