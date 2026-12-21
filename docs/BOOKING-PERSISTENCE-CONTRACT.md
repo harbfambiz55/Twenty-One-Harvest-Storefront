@@ -68,3 +68,12 @@ The requested storefront workflow extends beyond the current booking persistence
 ### Current implementation boundary
 
 The storefront CTA update now points egg and chicken cards to their existing Shopify product handles. The two products remain drafts in Shopify, so their public purchase pages are not yet available to customers. The hero and Our Farm layout changes are presentation updates only. The database migration remains unapplied; no live scheduler, options form, spreadsheet sync, email automation, harvest reminder, balance invoice or payment webhook is active. These pieces must be implemented and tested in a dedicated farm backend before the customer lifecycle can be called operational.
+
+
+## Storefront palette refinement — 2026-12-21
+
+- Set the hero image's exposed left and right banner areas to the site's sage variable (`--sage`) rather than a gray-beige fallback. The image remains centered and reduced in scale so the arrangement is more visible.
+- Added a soft sage-to-cream treatment behind the farmstand section, restrained green card borders and shadows, and a subtle sage divider beneath product photography.
+- Gave the pickup/contact section a muted sage background and finished the footer in deep harvest green with cream/sage text and a terracotta top accent.
+- Preserved the existing family photo, hero asset, product images, copy, and direct Shopify product links. No products or theme settings were published or activated.
+- Updated automated asset verification to assert the sage hero background. The GitHub workflow is the validation gate; visual balance still requires a browser review at desktop and mobile sizes.
