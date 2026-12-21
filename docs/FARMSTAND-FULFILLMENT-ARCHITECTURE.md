@@ -73,3 +73,7 @@ The farm has selected five-minute start-time intervals. The slot generator in `s
 For a four-minute visit, the first weekday start is 11:00 a.m. and the last is 2:55 p.m.; on weekends the first start is 7:00 a.m. and the last is 5:55 p.m. The generated times are candidate starts only. A real booking service must still remove occupied/capacity-exhausted slots atomically and apply any configured lead time or blackout dates. The generator returns no starts for a supplied blackout date.
 
 The validator rejects start times that are not aligned to a five-minute interval from opening. Automated test coverage checks the weekday and weekend start counts and endpoints, alignment, blackout handling, and invalid duration.
+
+### CI correction
+
+The first workflow attempt failed before running tests because `actions/setup-node` was configured to cache npm dependencies while the repository has no lockfile. The workflow was corrected to remove lockfile-dependent caching and use `npm install --no-audit --no-fund`. The corrected workflow run is being checked separately; test success is not inferred from the configuration change.
