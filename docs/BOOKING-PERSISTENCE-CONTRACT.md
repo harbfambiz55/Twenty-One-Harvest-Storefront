@@ -26,4 +26,10 @@ Capacity rows must be provisioned by an authorized operator. No default capacity
 
 ## Tests
 
-Run `npm run test:booking-persistence-contract`. This is a static contract test of critical SQL clauses, not a live PostgreSQL integration or concurrency test. Before production, run migration tests against the selected dedicated database and verify simultaneous same-slot requests, duplicate retries, cancellation/rebooking, and transaction rollback under contention.
+- `npm run test:booking-persistence-contract` checks critical SQL clauses statically.
+- `npm run test:booking-persistence-postgres` applies the migration to an isolated PostgreSQL test database and exercises concurrent duplicate retries, capacity enforcement, status/version transitions, cancellation/rebooking, null-input rejection, and closed-by-default ACLs.
+- GitHub Actions provisions an ephemeral PostgreSQL 16 service for this integration test. It is discarded after the workflow and is not a hosted farm database.
+
+For a local run, provide a disposable PostgreSQL database through `DATABASE_URL`, then run `npm run test:booking-persistence-postgres`. The test creates the `farmstand` schema and tables and should never be pointed at a production database or either Gardence project.
+
+These integration tests validate PostgreSQL behavior in CI, but do not validate Supabase-specific roles, RLS policies, Shopify webhook authentication, customer/order authorization, calendar synchronization, or live notifications. Those remain mandatory before production.
