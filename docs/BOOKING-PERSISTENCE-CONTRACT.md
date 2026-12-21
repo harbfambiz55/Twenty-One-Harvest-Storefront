@@ -33,3 +33,38 @@ Capacity rows must be provisioned by an authorized operator. No default capacity
 For a local run, provide a disposable PostgreSQL database through `DATABASE_URL`, then run `npm run test:booking-persistence-postgres`. The test creates the `farmstand` schema and tables and should never be pointed at a production database or either Gardence project.
 
 These integration tests validate PostgreSQL behavior in CI, but do not validate Supabase-specific roles, RLS policies, Shopify webhook authentication, customer/order authorization, calendar synchronization, or live notifications. Those remain mandatory before production.
+
+
+## Expanded customer order lifecycle — requirements
+
+The requested storefront workflow extends beyond the current booking persistence contract. The following is the intended sequence; it is not yet implemented or connected to live Shopify events.
+
+### Eggs
+
+1. Customer purchases eggs in Shopify and selects farm pickup as the delivery method.
+2. After paid checkout, an order-scoped, short-lived link opens the farm pickup scheduler. The scheduler must derive the order identity from a verified token or trusted Shopify order context, never from an untrusted browser-supplied order ID.
+3. After a successful booking, send a customer confirmation containing pickup date/time, farm pickup instructions and the Shopify receipt/order reference. A booking must be persisted before sending the confirmation; retries must be idempotent.
+4. Customers selecting local delivery do not enter the pickup scheduler.
+
+### Chicken pre-orders
+
+1. Customer purchases the $10 deposit in Shopify.
+2. The order confirmation/receipt includes a secure link to an order-specific options form.
+3. On submission, validate the signed order token, persist the response against the Shopify order, notify the farm inbox, and append/update the corresponding customer row in a farm-controlled spreadsheet. Never trust a client-supplied order number as authorization.
+4. Send a configurable harvest-approaching reminder to customers with a paid deposit.
+5. After the farm records actual weight, final price, deposit and remaining balance, send a final statement with a Shopify-hosted balance payment link and a separate pickup scheduling link.
+6. Pickup is offered only after harvest and final weight confirmation. Payment and pickup states must be tracked independently; a paid balance should not be inferred from a scheduled pickup.
+
+### Required integrations and safety controls
+
+- Shopify paid-order and fulfillment event webhooks, HMAC verification over the exact raw request body, shop/topic allowlists, replay/idempotency protection and trusted order lookup.
+- Dedicated farm backend/database, not Gardence's Supabase project. Store order references, customer form answers, harvest reminder state, weight/price snapshots, balance payment state and pickup state with access controls and retention rules.
+- Secure, expiring, order-scoped form/scheduler tokens; validation and rate limiting; no personal customer data in public URLs or logs.
+- Email provider and templates for order confirmation, form submission receipt to the farm, harvest reminder and final balance statement. Track send attempts and delivery failures; do not send duplicate customer messages on webhook retries.
+- A farm-controlled spreadsheet integration with a stable order ID as the deduplication key. The spreadsheet is an operational view, not the system of record.
+- Shopify-supported balance payment flow. Do not invent a direct payment URL or expose a general-purpose payment endpoint; generate the balance invoice/checkout using supported Shopify payment functionality and verify payment through Shopify events.
+- Scheduling policy must include configured slot capacity, holidays/blackouts, pickup hours and cancellation rules. The existing SQL migration only supplies a closed-by-default booking persistence foundation and does not implement these integrations.
+
+### Current implementation boundary
+
+The storefront CTA update now points egg and chicken cards to their existing Shopify product handles. The two products remain drafts in Shopify, so their public purchase pages are not yet available to customers. The hero and Our Farm layout changes are presentation updates only. The database migration remains unapplied; no live scheduler, options form, spreadsheet sync, email automation, harvest reminder, balance invoice or payment webhook is active. These pieces must be implemented and tested in a dedicated farm backend before the customer lifecycle can be called operational.
