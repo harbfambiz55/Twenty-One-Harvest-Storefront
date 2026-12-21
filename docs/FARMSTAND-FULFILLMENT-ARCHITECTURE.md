@@ -27,15 +27,27 @@ The current storefront still uses email enquiries; it does not yet have checkout
 
 A Shopify Thank You page scheduling extension and a secure backend remain a separate implementation. Do not assume a customer can book from this module alone. The exact extension, order webhook verification, customer/order association, booking creation, idempotency, and notification delivery must be implemented and tested before launch.
 
+## Confirmed farm pickup hours
+
+The farm has confirmed the following pickup windows:
+
+| Day | Pickup hours |
+|---|---|
+| Monday–Friday | 11:00 a.m.–3:00 p.m. |
+| Saturday–Sunday | 7:00 a.m.–6:00 p.m. |
+
+These hours are stored in `FARM_PICKUP_HOURS` in `src/lib/fulfillment-plan.mjs`, using the farm's local Pacific time zone (`America/Los_Angeles`). The automated test asserts all seven day windows.
+
+The hours are approved operating windows, not a live appointment calendar. Slot duration, capacity, blackout dates, lead time, and booking-provider synchronization still need implementation and validation before customers can reserve a specific time.
+
 ## Decisions still required
 
-- Confirm actual farm pickup days and hours. Existing calendar defaults are not approved farm pickup availability and must not be exposed as bookable slots.
 - Confirm how local delivery orders should request/receive a delivery window; current ZIP eligibility and $5/order charge remain the stated policy, but a verified checkout delivery-rate configuration is not established.
 - Choose/approve the booking provider and dedicated app/backend workspace before any live booking integration.
 - Confirm the customer/farm notification channels and operational owner for mixed-order follow-up.
 
 ## Verification
 
-Run `npm run test:fulfillment`. The test covers egg-only, chicken-only, mixed orders, repeated-line aggregation, correct booking stages, allowed fulfillment methods, and invalid inputs.
+Run `npm run test:fulfillment`. The test covers egg-only, chicken-only, mixed orders, repeated-line aggregation, correct booking stages, allowed fulfillment methods, invalid inputs, and all seven confirmed pickup-hour windows.
 
 No Shopify product status, price, inventory, delivery or pickup settings, calendar availability, theme publication, or customer notifications were changed.
