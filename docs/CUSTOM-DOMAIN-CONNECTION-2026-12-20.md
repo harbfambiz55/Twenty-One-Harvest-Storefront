@@ -69,3 +69,10 @@ A follow-up read on 2026-12-21 confirmed that the source changes are present on 
 The Our Farm image's accessible description was also corrected to describe the chicken-coop photograph. The current source now consistently describes the produce still-life as the hero image and the chicken-coop photograph as the Our Farm image. Commit: `1945b98fb5e227514324c7dac87e1767c8758616`.
 
 **Validation status:** source contents verified on `main`; Vercel production freshness failed (no deployment for current HEAD); live visual change therefore remains unverified. Do not report the photo swap as live until a READY production deployment is tied to the current commit and the public site is checked.
+
+
+## Follow-up — CI regression corrected
+
+The deployment investigation exposed a separate CI failure that was preventing the current main branch from reaching a clean validation state. The storefront asset test still asserted the former chicken-photo hero label after the hero image had been changed to the garden/harvest still-life. The implementation was correct; the regression was in the stale test expectation. Updated `scripts/verify-storefront-assets.mjs` to assert the new produce hero description and the corrected chicken-coop Our Farm description. Commit: `52a3e20a553a8c1195b0788085dea1c8d736783c`.
+
+**Validation:** the prior failing run's logs pinpointed the stale assertion. The corrected commit has been pushed; its CI result and Vercel deployment are pending readback. No deployment or live photo change is claimed yet.
