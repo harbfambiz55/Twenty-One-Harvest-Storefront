@@ -28,7 +28,7 @@ function productEnquiryHref(productName: string) {
     'Additional details:',
     '',
     'Thank you!',
-  ].join('\\n');
+  ].join('\n');
 
   return 'mailto:hello@twentyoneharvestco.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 }
