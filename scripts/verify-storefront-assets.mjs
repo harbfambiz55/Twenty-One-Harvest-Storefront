@@ -22,6 +22,15 @@ if (!page.includes('aria-label="White farm chickens standing in their coop"')) {
 if (!page.includes('Whole farm-raised chicken, prepared and packaged for farm pickup')) {
   errors.push('Chicken product image is missing its descriptive accessible label.');
 }
+if (!page.includes('function productEnquiryHref(productName: string)')) {
+  errors.push('Product-specific enquiry helper is missing.');
+}
+if (!page.includes('mailto:hello@twentyoneharvestco.com?subject=')) {
+  errors.push('Product enquiries do not route to the farm email address.');
+}
+if (!page.includes('Preferred quantity / pack size:') || !page.includes('Preferred pickup or delivery:')) {
+  errors.push('Product enquiry email is missing order detail prompts.');
+}
 if (files.has('HarbauerFam-27_Original.webp')) {
   errors.push('Protected family portrait must not be present in public/images.');
 }
