@@ -162,6 +162,11 @@ declare
   v_current farmstand.pickup_bookings;
   v_next farmstand.pickup_bookings;
 begin
+  if p_expected_version is null or p_to_status is null then
+    raise exception 'Expected version and target status are required'
+      using errcode = '22023';
+  end if;
+
   select * into v_current
   from farmstand.pickup_bookings
   where id = p_booking_id
