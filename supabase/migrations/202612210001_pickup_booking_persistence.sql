@@ -203,6 +203,15 @@ begin
 end;
 $$;
 
+-- PostgreSQL grants EXECUTE on new functions to PUBLIC by default. Keep
+-- this schema and both RPCs closed until a dedicated backend explicitly grants
+-- the minimum required privileges to its trusted service role.
+revoke all on schema farmstand from public;
+revoke all on table farmstand.pickup_slot_capacity from public;
+revoke all on table farmstand.pickup_bookings from public;
+revoke all on function farmstand.create_or_get_egg_pickup_booking(text, text, date, time without time zone, text) from public;
+revoke all on function farmstand.transition_pickup_booking(bigint, integer, text, text) from public;
+
 comment on schema farmstand is
   'Provider-neutral pickup booking schema; apply only after dedicated storefront backend approval.';
 comment on function farmstand.create_or_get_egg_pickup_booking(text, text, date, time without time zone, text) is
