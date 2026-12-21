@@ -37,8 +37,14 @@ if (!page.includes('Preferred quantity / pack size:') || !page.includes('Preferr
 if (!css.includes('.hero h1{color:#FFFDF6}') || !css.includes('color:#FFFDF6;font-size:15px')) {
   errors.push('Hero heading and description must use a readable light text treatment.');
 }
-if (!css.includes('background-size:contain;background-position:center center')) {
-  errors.push('Our Farm family portrait must fit without cropping.');
+if (!css.includes('background-size:contain;background-position:center') || !css.includes('aspect-ratio:4/3') || !css.includes('border:12px solid #F6F3EA')) {
+  errors.push('Our Farm family portrait must fit without cropping inside the framed editorial layout.');
+}
+if (!css.includes('background-size:100% auto;background-position:center 48%')) {
+  errors.push('Desktop hero harvest image must use the zoomed-out framing.');
+}
+if (!css.includes('background-size:auto 100%;background-position:center center')) {
+  errors.push('Mobile hero harvest image must use the adjusted framing.');
 }
 if (!files.has('family-photo.webp')) {
   errors.push('Our Farm family photograph is missing from public/images.');
