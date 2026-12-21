@@ -9,6 +9,21 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: storefront_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d storefront_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/storefront_test
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -30,3 +45,5 @@ jobs:
         run: npm run test:booking-lifecycle
       - name: Verify booking persistence contract
         run: npm run test:booking-persistence-contract
+      - name: Verify booking persistence against PostgreSQL
+        run: npm run test:booking-persistence-postgres
