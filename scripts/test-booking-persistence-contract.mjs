@@ -14,6 +14,9 @@ const checks = [
   ['version conflict protection', /v_current\.version <> p_expected_version/i],
   ['terminal transition restrictions', /v_current\.status = 'confirmed' and p_to_status in \('completed', 'cancelled'\)/i],
   ['cancellation reason constraint', /cancellation reason is required/i],
+  ['schema access revoked from public', /revoke all on schema farmstand from public/i],
+  ['table access revoked from public', /revoke all on table farmstand\.pickup_slot_capacity from public/i.test(sql) && /revoke all on table farmstand\.pickup_bookings from public/i.test(sql)],
+  ['both RPC execute grants revoked from public', /revoke all on function farmstand\.create_or_get_egg_pickup_booking\([\s\S]*?\) from public/i.test(sql) && /revoke all on function farmstand\.transition_pickup_booking\([\s\S]*?\) from public/i.test(sql)],
   ['no customer PII columns', !/^\s*(?:email|phone|full_name|address)\s+text\b/im.test(sql)],
 ];
 for (const [label, pattern] of checks) {
