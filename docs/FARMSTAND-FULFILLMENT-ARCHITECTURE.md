@@ -38,7 +38,27 @@ The farm has confirmed the following pickup windows:
 
 These hours are stored in `FARM_PICKUP_HOURS` in `src/lib/fulfillment-plan.mjs`, using the farm's local Pacific time zone (`America/Los_Angeles`). The automated test asserts all seven day windows.
 
-The hours are approved operating windows, not a live appointment calendar. The farm has confirmed that each pickup appointment takes less than five minutes. The validator accepts whole-minute durations from 1 through 4 and rejects 5 minutes or more. This is a validation ceiling, not a claim that appointments are exactly four minutes. Per-slot capacity, blackout dates, lead time, and booking-provider synchronization still need implementation and validation before customers can reserve a specific time.
+These hours are approved operating windows, not a live appointment calendar. The farm has confirmed that each pickup appointment takes less than five minutes. The validator accepts whole-minute durations from 1 through 4 and rejects 5 minutes or more. This is a validation ceiling, not a claim that appointments are exactly four minutes. Per-slot capacity, lead time, and booking-provider synchronization still need implementation and validation before customers can reserve a specific time.
+
+## U.S. federal holiday blackouts
+
+The pickup validator automatically blocks the eleven U.S. federal holidays, including the federally observed weekday when a fixed-date holiday falls on a weekend. The rules are calculated for each calendar year, so future years do not require manually entering the recurring dates. The covered holidays are:
+
+- New Year's Day
+- Birthday of Martin Luther King, Jr.
+- Washington's Birthday (Presidents Day)
+- Memorial Day
+- Juneteenth National Independence Day
+- Independence Day
+- Labor Day
+- Columbus Day
+- Veterans Day
+- Thanksgiving Day
+- Christmas Day
+
+Weekend observance follows the federal rule: a Saturday holiday is observed on the preceding Friday, and a Sunday holiday on the following Monday. Year-boundary observed dates are included in the year in which the observed closure falls. This is a federal-holiday baseline, not a list of every state/local holiday or one-off government closure. Additional farm-specific blackout dates can still be supplied separately.
+
+The validator returns `blackout-date` for a federal holiday or a manually configured blackout. The slot generator returns no appointment starts on those dates.
 
 ## Decisions still required
 
@@ -48,32 +68,26 @@ The hours are approved operating windows, not a live appointment calendar. The f
 
 ## Verification
 
-Run `npm run test:fulfillment`. The test covers egg-only, chicken-only, mixed orders, repeated-line aggregation, correct booking stages, allowed fulfillment methods, invalid inputs, and all seven confirmed pickup-hour windows.
+Run `npm run test:fulfillment` and `npm run test:pickup-slots`. Pickup-slot tests cover all eleven federal holidays, weekend-observed dates including a year boundary, custom blackout dates, 1–4-minute visits, rejection of 5-minute and zero-minute durations, valid weekday/weekend appointments, opening/closing boundaries, zero capacity, malformed dates, missing duration, and invalid time strings.
 
 No Shopify product status, price, inventory, delivery or pickup settings, calendar availability, theme publication, or customer notifications were changed.
 
 ## Pickup-slot validation foundation
 
-`src/lib/pickup-slot-validation.mjs` adds a side-effect-free validator for a proposed appointment. It checks the requested local date/time against the confirmed weekday/weekend operating windows, requires an explicit slot duration and remaining capacity, and rejects blackout dates and fully booked slots.
+`src/lib/pickup-slot-validation.mjs` adds a side-effect-free validator for a proposed appointment. It checks the requested local date/time against the confirmed weekday/weekend operating windows, requires an explicit slot duration and remaining capacity, and rejects federal holidays, manually supplied blackout dates, and fully booked slots.
 
 A proposed appointment duration must be explicitly supplied and must be 1–4 whole minutes, reflecting the confirmed under-five-minute visit length. Per-slot capacity, lead time, and blackout dates are deliberately required from a future booking configuration. The validator is not a calendar, does not reserve capacity, and must not be used as a substitute for an atomic booking operation in a backend.
 
-The test fixture exercises 1–4-minute appointments, rejection of 5-minute and zero-minute durations, valid weekday/weekend appointments, opening/closing boundaries, blackout dates, zero capacity, malformed dates, missing duration, and invalid time strings.
-
-## Automated CI checks
-
-`.github/workflows/storefront-checks.yml` runs dependency installation, ESLint, asset verification, fulfillment-plan tests, and pickup-slot validation on pushes and pull requests targeting `main`.
-
-The workflow is enabled in GitHub, but the GitHub Actions API returned no workflow run for the workflow-creation commit and no runs for the main branch at the time of this check. Therefore the code has been source-inspected, but the automated suite is not yet reported as passing. The Vercel commit status also currently reports a deployment rate-limit failure, which is separate from the GitHub Actions workflow.
-
 ## Five-minute appointment start intervals
 
-The farm has selected five-minute start-time intervals. The slot generator in `src/lib/pickup-slot-validation.mjs` creates start times aligned to the farm's opening time in five-minute steps, retaining only starts where the supplied 1–4-minute visit duration fits before closing.
+The farm has selected five-minute start-time intervals. The slot generator creates start times aligned to the farm's opening time in five-minute steps, retaining only starts where the supplied 1–4-minute visit duration fits before closing.
 
-For a four-minute visit, the first weekday start is 11:00 a.m. and the last is 2:55 p.m.; on weekends the first start is 7:00 a.m. and the last is 5:55 p.m. The generated times are candidate starts only. A real booking service must still remove occupied/capacity-exhausted slots atomically and apply any configured lead time or blackout dates. The generator returns no starts for a supplied blackout date.
+For a four-minute visit, the first weekday start is 11:00 a.m. and the last is 2:55 p.m.; on weekends the first start is 7:00 a.m. and the last is 5:55 p.m. The generated times are candidate starts only. A real booking service must still remove occupied/capacity-exhausted slots atomically and apply any configured lead time or additional blackout dates. The generator returns no starts for a federal holiday or a supplied custom blackout date.
 
-The validator rejects start times that are not aligned to a five-minute interval from opening. Automated test coverage checks the weekday and weekend start counts and endpoints, alignment, blackout handling, and invalid duration.
+The validator rejects start times that are not aligned to a five-minute interval from opening. Automated tests check weekday/weekend start counts and endpoints, alignment, federal and custom blackout handling, and invalid duration.
 
-### CI correction
+## CI correction
 
-The first workflow attempt failed before running tests because `actions/setup-node` was configured to cache npm dependencies while the repository has no lockfile. The workflow was corrected to remove lockfile-dependent caching and use `npm install --no-audit --no-fund`. The corrected workflow run is being checked separately; test success is not inferred from the configuration change.
+The first workflow attempt failed before running tests because `actions/setup-node` was configured to cache npm dependencies while the repository has no lockfile. The workflow was corrected to remove lockfile-dependent caching and use `npm install --no-audit --no-fund`.
+
+The first completed corrected CI run passed dependency installation, lint, asset verification, and fulfillment planning, but exposed an existing pickup test fixture error: a weekend start at 17:56 did not align with the five-minute interval. The fixture is corrected to 17:55, and federal-holiday coverage is added. The updated workflow must pass before this work is considered fully verified.
