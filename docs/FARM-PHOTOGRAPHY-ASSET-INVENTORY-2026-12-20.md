@@ -88,3 +88,18 @@ No family photo was added to the storefront.
 - Whole chicken product image detected in `public/images` and wired into the chicken product panel.
 - All four distinct visual slots (hero, eggs, chicken, Our Farm) now have uploaded image assets assigned.
 - Final build and rendered visual QA remain pending until Vercel reports the current commit as deployed.
+
+
+## Final source audit and deployment gate — 2026-12-21
+
+- Confirmed the four distinct asset paths exist in `public/images` and the CSS references each exact filename:
+  - Hero: `Sunlit White Chickens in the Coop.png`
+  - Eggs: `twenty-one-harvest-fresh-farm-eggs-neutral-background.webp`
+  - Whole chicken: `twenty-one-harvest-whole-chicken-neutral-studio.webp`
+  - Our Farm: `a_richly_detailed_sunlit_rustic_still_life_scene.png`
+- Updated the chicken product image's accessible description to describe the prepared and packaged product, removing the stale “pending upload” text.
+- Verified the hero uses the approved headline “Rooted in the desert. Grown with purpose.”
+- Confirmed preview metadata remains non-indexable and no family photo is used.
+- Source-level checks passed: all four CSS asset references exist in repository; page content and alt descriptions align with the image assignments.
+- The latest existing Vercel READY deployment is for commit `c67fa69397b470bb64c13be13df63469e73822ec`, which predates the latest source updates. A manual build was attempted for current commit `fb75a3efec433666609f11573d4189f94ccbc6b4`, but Vercel returned HTTP 402: deployment API free-tier daily limit exceeded (over 100 deployments; retry after 24 hours). No Vercel settings or billing were changed.
+- Therefore the four-photo integration is complete in GitHub source, but hosted build and rendered visual QA are blocked pending Vercel quota reset or user-side plan/quota resolution.
