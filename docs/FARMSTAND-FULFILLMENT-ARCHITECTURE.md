@@ -1,0 +1,41 @@
+# Farmstand fulfillment architecture
+
+Last updated: 2026-12-21  
+Repository: `harbfambiz55/Twenty-One-Harvest-Storefront`
+
+## Implemented planning logic
+
+`src/lib/fulfillment-plan.mjs` is a small, side-effect-free domain module. It accepts recognized product lines and returns separate fulfillment tasks:
+
+- **Eggs:** farm pickup or local delivery; ready to schedule after checkout.
+- **Whole chicken:** farm pickup only; scheduling is deferred until after harvest and actual weight confirmation.
+- **Mixed order:** produces two independent tasks. Egg pickup can be scheduled after checkout, while chicken pickup remains pending until harvest and weighing. Quantities for repeated product lines are aggregated.
+
+The module only describes a plan. It does not create Shopify orders, collect customer information, reserve time slots, send messages, or change product or fulfillment settings.
+
+## Intended customer journey
+
+1. Customer checks out when a supported checkout flow is available.
+2. Egg-only order: show the approved post-checkout pickup scheduling call to action; delivery orders must follow the farm's confirmed local-delivery process.
+3. Chicken-only order: explain that the farm will contact the customer after harvest and weighing; do not show an immediate pickup calendar.
+4. Mixed order: keep the egg scheduling action separate from the later chicken pickup arrangement.
+5. Farm staff confirm the actual chicken weight and final balance before pickup.
+
+## Integration boundary
+
+The current storefront still uses email enquiries; it does not yet have checkout or order-line data. The planning module is ready for a future checkout integration but is not wired to a live Shopify order event.
+
+A Shopify Thank You page scheduling extension and a secure backend remain a separate implementation. Do not assume a customer can book from this module alone. The exact extension, order webhook verification, customer/order association, booking creation, idempotency, and notification delivery must be implemented and tested before launch.
+
+## Decisions still required
+
+- Confirm actual farm pickup days and hours. Existing calendar defaults are not approved farm pickup availability and must not be exposed as bookable slots.
+- Confirm how local delivery orders should request/receive a delivery window; current ZIP eligibility and $5/order charge remain the stated policy, but a verified checkout delivery-rate configuration is not established.
+- Choose/approve the booking provider and dedicated app/backend workspace before any live booking integration.
+- Confirm the customer/farm notification channels and operational owner for mixed-order follow-up.
+
+## Verification
+
+Run `npm run test:fulfillment`. The test covers egg-only, chicken-only, mixed orders, repeated-line aggregation, correct booking stages, allowed fulfillment methods, and invalid inputs.
+
+No Shopify product status, price, inventory, delivery or pickup settings, calendar availability, theme publication, or customer notifications were changed.
