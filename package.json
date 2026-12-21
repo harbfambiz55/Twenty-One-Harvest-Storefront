@@ -13,7 +13,8 @@
     "test:booking-lifecycle": "node scripts/test-booking-lifecycle.mjs",
     "test:booking-persistence-contract": "node scripts/test-booking-persistence-contract.mjs",
     "test:booking-persistence-postgres": "node scripts/test-booking-persistence-postgres.mjs",
-    "test:shopify-webhook-hmac": "node scripts/test-shopify-webhook-hmac.mjs"
+    "test:shopify-webhook-hmac": "node scripts/test-shopify-webhook-hmac.mjs",
+    "test:launch-metadata": "node scripts/test-launch-metadata.mjs"
   },
   "dependencies": {
     "next": "^15.5.9",
