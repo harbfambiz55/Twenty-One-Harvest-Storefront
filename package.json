@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "test:assets": "node scripts/verify-storefront-assets.mjs",
-    "test:fulfillment": "node scripts/test-fulfillment-plan.mjs"
+    "test:fulfillment": "node scripts/test-fulfillment-plan.mjs",
+    "test:pickup-slots": "node scripts/test-pickup-slot-validation.mjs"
   },
   "dependencies": {
     "next": "^15.5.9",
