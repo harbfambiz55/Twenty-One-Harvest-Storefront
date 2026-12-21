@@ -34,7 +34,7 @@ export default function Home() {
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-photo" role="img" aria-label="Farm chicken and flowers photograph to be supplied from the approved farm photo collection" />
+        <div className="hero-photo" role="img" aria-label="White farm chickens standing in their coop" />
         <div className="hero-copy">
           <p className="eyebrow">TWENTY ONE HARVEST CO.</p>
           <h1 id="hero-title">Rooted in the desert.<br />Grown with purpose.</h1>
@@ -51,7 +51,7 @@ export default function Home() {
         <div className="offering-grid">
           {offerings.map((item) => (
             <article className="offering-card" key={item.number}>
-              <div className={`offering-image offering-image-${item.number}`} role="img" aria-label={item.number === '01' ? 'Farm fresh eggs photograph to be supplied from the approved farm photo collection' : 'Whole farm-raised chicken photograph to be supplied from the approved farm photo collection'} />
+              <div className={`offering-image offering-image-${item.number}`} role="img" aria-label={item.number === '01' ? 'Fresh farm eggs in natural shell colors' : 'Whole farm-raised chicken product photograph pending upload'} />
               <div className="offering-details">
                 <p className="eyebrow">{item.availability}</p>
                 <h3>{item.name}</h3>
@@ -65,7 +65,7 @@ export default function Home() {
       </section>
 
       <section className="farm-story" id="our-farm" aria-labelledby="farm-story-title">
-        <div className="farm-story-image" role="img" aria-label="Farm harvest basket photograph to be supplied from the approved farm photo collection" />
+        <div className="farm-story-image" role="img" aria-label="Desert harvest still life with flowers, fruit, herbs, garlic and farm eggs" />
         <div className="farm-story-copy">
           <p className="eyebrow">OUR FARM</p>
           <h2 id="farm-story-title">A small, intentional farm.</h2>
