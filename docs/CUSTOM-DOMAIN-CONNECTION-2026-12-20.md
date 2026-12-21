@@ -55,3 +55,8 @@ No email records or nameservers were changed. Do not replace the DNS zone or use
 2. Confirm canonical redirect behavior between apex and WWW; configure a single canonical host only after deciding which URL should be primary.
 3. Resolve the deployment freshness gap. Do not change SSO, billing, or publication/access settings without authorization. A previous manual deployment attempt returned HTTP 402 due to the Vercel free-tier daily deployment limit; do not repeatedly retry while blocked.
 4. After deployment, repeat public HTTPS, mobile layout, product, and checkout-path smoke tests. Do not place a real order or publish unapproved products.
+
+
+## Visual update — hero and farm story photography
+
+On 2026-12-20, the hero photograph was changed from the white-chicken coop image to the existing garden/harvest still-life image. The chicken photograph was moved to the Our Farm story section, so both existing images remain in use and no assets were replaced or generated. The hero's accessible image description was updated to describe the garden produce and harvest. Desktop and mobile hero background declarations were both updated. This is a presentation-only change; product imagery and product details remain unchanged.
