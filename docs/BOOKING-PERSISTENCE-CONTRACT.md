@@ -12,7 +12,7 @@ The SQL migration in `supabase/migrations/202612210001_pickup_booking_persistenc
 - Booking creation is egg-only. Chicken orders remain deferred until post-harvest weigh-in.
 - A slot must have an explicit capacity row and be enabled; missing configuration fails closed.
 - The capacity row is locked with `FOR UPDATE` before counting pending/confirmed bookings and inserting. Concurrent claims for the same configured slot serialize.
-- Repeating the same idempotency key and same slot returns the existing booking. Reusing the key for a different slot is rejected.
+- Repeating the same idempotency key and same slot returns the existing booking. The function rechecks after acquiring the slot lock, so a concurrent retry that began before the first insert committed still returns the winner even if it filled the last place. Reusing the key for a different slot is rejected.
 - Status transitions lock the booking row and compare the expected version before updating. Terminal states cannot transition.
 - No customer name, email, phone or address is stored in this booking table.
 
