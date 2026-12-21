@@ -3,6 +3,17 @@
  * This module plans fulfillment only; it never creates orders or bookings.
  */
 
+export const FARM_PICKUP_HOURS = Object.freeze({
+  timeZone: 'America/Los_Angeles',
+  monday: Object.freeze({ open: '11:00', close: '15:00' }),
+  tuesday: Object.freeze({ open: '11:00', close: '15:00' }),
+  wednesday: Object.freeze({ open: '11:00', close: '15:00' }),
+  thursday: Object.freeze({ open: '11:00', close: '15:00' }),
+  friday: Object.freeze({ open: '11:00', close: '15:00' }),
+  saturday: Object.freeze({ open: '07:00', close: '18:00' }),
+  sunday: Object.freeze({ open: '07:00', close: '18:00' }),
+});
+
 export const PRODUCT_FULFILLMENT = Object.freeze({
   eggs: Object.freeze({ method: 'farm-pickup-or-local-delivery', stage: 'ready-to-schedule' }),
   chicken: Object.freeze({ method: 'farm-pickup-only', stage: 'post-harvest-weigh-in' }),
