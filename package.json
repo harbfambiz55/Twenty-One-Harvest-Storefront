@@ -12,7 +12,8 @@
     "test:pickup-slots": "node scripts/test-pickup-slot-validation.mjs",
     "test:booking-lifecycle": "node scripts/test-booking-lifecycle.mjs",
     "test:booking-persistence-contract": "node scripts/test-booking-persistence-contract.mjs",
-    "test:booking-persistence-postgres": "node scripts/test-booking-persistence-postgres.mjs"
+    "test:booking-persistence-postgres": "node scripts/test-booking-persistence-postgres.mjs",
+    "test:shopify-webhook-hmac": "node scripts/test-shopify-webhook-hmac.mjs"
   },
   "dependencies": {
     "next": "^15.5.9",
