@@ -37,6 +37,9 @@ if (!css.includes('.hero h1{color:#FFFDF6}') || !css.includes('color:#FFFDF6;fon
 if (!css.includes('background-size:contain;background-position:center') || !css.includes('aspect-ratio:5/4') || !css.includes('border:16px solid #F6F3EA')) {
   errors.push('Our Farm family portrait must fit without cropping inside the framed editorial layout.');
 }
+if (!css.includes('background-color:var(--sage);background-image:linear-gradient(90deg') || !css.includes('background-size:78% auto;background-position:center 48%')) {
+  errors.push('Desktop hero side bands must use the site sage palette and the more zoomed-out framing.');
+}
 if (!css.includes('background-size:78% auto;background-position:center 48%')) {
   errors.push('Desktop hero harvest image must use the more zoomed-out framing.');
 }
