@@ -63,6 +63,28 @@ try {
     (error) => error.code === 'P0001' && /slot is full/i.test(error.message),
   );
 
+  // Distinct orders racing for a separate one-capacity slot must serialize: exactly one wins.
+  const raceDate = '2099-06-16';
+  const raceTime = '12:00:00';
+  await admin.query(
+    'insert into farmstand.pickup_slot_capacity (pickup_date, start_time, capacity) values ($1, $2, 1)',
+    [raceDate, raceTime],
+  );
+  const capacityRace = await Promise.allSettled([
+    callBooking('order-race-a', 'eggs-race-a', raceDate, raceTime),
+    callBooking('order-race-b', 'eggs-race-b', raceDate, raceTime),
+  ]);
+  assert.equal(capacityRace.filter((result) => result.status === 'fulfilled').length, 1,
+    'exactly one distinct order wins a concurrently claimed one-capacity slot');
+  const capacityLosers = capacityRace.filter((result) => result.status === 'rejected');
+  assert.equal(capacityLosers.length, 1);
+  assert.equal(capacityLosers[0].reason.code, 'P0001');
+  assert.match(capacityLosers[0].reason.message, /slot is full/i);
+  assert.equal(Number((await admin.query(
+    'select count(*)::int as count from farmstand.pickup_bookings where pickup_date = $1 and start_time = $2',
+    [raceDate, raceTime],
+  )).rows[0].count), 1, 'concurrent distinct claims never exceed slot capacity');
+
   // Lifecycle versioning, cancellation reason, and terminal-state behavior.
   const bookingId = sameRetry[0].id;
   const transitioned = await admin.query(
