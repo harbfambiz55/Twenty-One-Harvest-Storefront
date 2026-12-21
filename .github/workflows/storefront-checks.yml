@@ -28,3 +28,5 @@ jobs:
         run: npm run test:pickup-slots
       - name: Verify booking lifecycle
         run: npm run test:booking-lifecycle
+      - name: Verify booking persistence contract
+        run: npm run test:booking-persistence-contract
