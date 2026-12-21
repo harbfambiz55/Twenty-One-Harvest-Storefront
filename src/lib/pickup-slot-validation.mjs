@@ -12,7 +12,7 @@ function minutes(value) {
 
 /**
  * Validates a proposed local farm-pickup appointment.
- * Requires explicit operational policy; no slot length or capacity is assumed.
+ * Pickup visits must be 1–4 minutes; capacity remains an explicit input.
  */
 export function validatePickupSlot({ date, startTime, durationMinutes, remainingCapacity, blackoutDates = [] }) {
   if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
@@ -22,8 +22,8 @@ export function validatePickupSlot({ date, startTime, durationMinutes, remaining
   if (Number.isNaN(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== date) {
     throw new TypeError('Date must be a valid calendar date.');
   }
-  if (!Number.isInteger(durationMinutes) || durationMinutes < 1) {
-    throw new TypeError('A positive whole-number durationMinutes is required.');
+  if (!Number.isInteger(durationMinutes) || durationMinutes < 1 || durationMinutes > 4) {
+    throw new TypeError('durationMinutes must be a whole number from 1 to 4.');
   }
   if (!Number.isInteger(remainingCapacity) || remainingCapacity < 0) {
     throw new TypeError('A non-negative whole-number remainingCapacity is required.');
