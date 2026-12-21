@@ -15,23 +15,10 @@ const offerings = [
   },
 ];
 
-function productEnquiryHref(productName: string) {
-  const subject = 'Farmstand enquiry: ' + productName;
-  const body = [
-    'Hello Twenty One Harvest Co.,',
-    '',
-    'I’m interested in: ' + productName + '.',
-    '',
-    'Please let me know about current availability and the next steps for ordering.',
-    'Preferred quantity / pack size:',
-    'Preferred pickup or delivery:',
-    'Additional details:',
-    '',
-    'Thank you!',
-  ].join('\n');
-
-  return 'mailto:hello@twentyoneharvestco.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-}
+const productPurchaseHref = {
+  'Farm Fresh Eggs': 'https://my8q-mk61zz-2e.myshopify.com/products/farm-fresh-eggs',
+  'Whole Farm-Raised Chicken': 'https://my8q-mk61zz-2e.myshopify.com/products/whole-farm-raised-chicken-pre-order',
+} as const;
 
 export default function Home() {
   return (
@@ -64,7 +51,7 @@ export default function Home() {
       <section className="offerings section-wrap" id="farmstand" aria-labelledby="farmstand-title">
         <div className="section-heading">
           <div><p className="eyebrow">THE FARMSTAND</p><h2 id="farmstand-title">Available from<br /><em>our farm.</em></h2></div>
-          <p>Our offerings follow the rhythms of the farm. Please confirm availability and pickup arrangements before making the trip.</p>
+          <p>Our offerings follow the rhythms of the farm. Choose your farmstand offering below. Egg pickup scheduling will follow checkout when that option is selected.</p>
         </div>
         <div className="offering-grid">
           {offerings.map((item) => (
@@ -74,7 +61,7 @@ export default function Home() {
                 <p className="eyebrow">{item.availability}</p>
                 <h3>{item.name}</h3>
                 <p>{item.description}</p>
-                <div className="offering-bottom"><strong>{item.price}</strong><a href={productEnquiryHref(item.name)} aria-label={`Email the farm to ask about ${item.name}`}>Enquire ↗</a></div>
+                <div className="offering-bottom"><strong>{item.price}</strong><a href={productPurchaseHref[item.name as keyof typeof productPurchaseHref]} aria-label={`Purchase ${item.name}`}>{item.number === '01' ? 'Shop eggs ↗' : 'Pre-order chicken ↗'}</a></div>
               </div>
             </article>
           ))}
