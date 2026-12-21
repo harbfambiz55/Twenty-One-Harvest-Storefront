@@ -81,3 +81,10 @@ No family photo was added to the storefront.
 
 - Updated homepage image accessibility descriptions to identify the actual coop chickens, eggs, and desert harvest; the missing chicken product image is explicitly identified as pending rather than described as present.
 - Source verification passed for all three CSS image references and updated accessibility descriptions. A Vercel deployment for the current source commit has not yet appeared in deployment history, so hosted visual QA/build status remains pending.
+
+
+### Follow-up integration
+
+- Whole chicken product image detected in `public/images` and wired into the chicken product panel.
+- All four distinct visual slots (hero, eggs, chicken, Our Farm) now have uploaded image assets assigned.
+- Final build and rendered visual QA remain pending until Vercel reports the current commit as deployed.
