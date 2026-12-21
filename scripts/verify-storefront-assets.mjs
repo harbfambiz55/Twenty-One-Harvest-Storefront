@@ -16,8 +16,11 @@ for (const reference of references) {
   if (!files.has(filename)) errors.push(`Missing image referenced by CSS: ${filename}`);
 }
 if (references.length < 4) errors.push(`Expected at least 4 local image references; found ${references.length}`);
-if (!page.includes('aria-label="White farm chickens standing in their coop"')) {
+if (!page.includes('aria-label="Seasonal garden produce, herbs and farm harvest arranged in warm natural light"')) {
   errors.push('Hero image is missing its descriptive accessible label.');
+}
+if (!page.includes('aria-label="White chickens standing in their sunlit farm coop"')) {
+  errors.push('Our Farm chicken image is missing its descriptive accessible label.');
 }
 if (!page.includes('Whole farm-raised chicken, prepared and packaged for farm pickup')) {
   errors.push('Chicken product image is missing its descriptive accessible label.');
