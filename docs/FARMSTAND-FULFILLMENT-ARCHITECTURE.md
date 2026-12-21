@@ -59,3 +59,9 @@ No Shopify product status, price, inventory, delivery or pickup settings, calend
 No slot duration, per-slot capacity, lead time, or blackout dates are hard-coded. Those values are deliberately required from a future booking configuration. The validator is not a calendar, does not reserve capacity, and must not be used as a substitute for an atomic booking operation in a backend.
 
 The test fixture exercises valid weekday/weekend appointments, opening/closing boundaries, blackout dates, zero capacity, malformed dates, missing duration, and invalid time strings.
+
+## Automated CI checks
+
+`.github/workflows/storefront-checks.yml` runs dependency installation, ESLint, asset verification, fulfillment-plan tests, and pickup-slot validation on pushes and pull requests targeting `main`.
+
+The workflow is enabled in GitHub, but the GitHub Actions API returned no workflow run for the workflow-creation commit and no runs for the main branch at the time of this check. Therefore the code has been source-inspected, but the automated suite is not yet reported as passing. The Vercel commit status also currently reports a deployment rate-limit failure, which is separate from the GitHub Actions workflow.
