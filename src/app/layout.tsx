@@ -24,9 +24,10 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
   },
+  // Public launch readiness: allow search engines to index the farmstand site.
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
   },
 };
 
