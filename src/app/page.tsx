@@ -51,7 +51,7 @@ export default function Home() {
         <div className="offering-grid">
           {offerings.map((item) => (
             <article className="offering-card" key={item.number}>
-              <div className={`offering-image offering-image-${item.number}`} role="img" aria-label={item.number === '01' ? 'Fresh farm eggs in natural shell colors' : 'Whole farm-raised chicken product photograph pending upload'} />
+              <div className={`offering-image offering-image-${item.number}`} role="img" aria-label={item.number === '01' ? 'Fresh farm eggs in natural shell colors' : 'Whole farm-raised chicken, prepared and packaged for farm pickup'} />
               <div className="offering-details">
                 <p className="eyebrow">{item.availability}</p>
                 <h3>{item.name}</h3>
