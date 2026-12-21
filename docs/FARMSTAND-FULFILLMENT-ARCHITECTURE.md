@@ -65,3 +65,11 @@ The test fixture exercises 1–4-minute appointments, rejection of 5-minute and 
 `.github/workflows/storefront-checks.yml` runs dependency installation, ESLint, asset verification, fulfillment-plan tests, and pickup-slot validation on pushes and pull requests targeting `main`.
 
 The workflow is enabled in GitHub, but the GitHub Actions API returned no workflow run for the workflow-creation commit and no runs for the main branch at the time of this check. Therefore the code has been source-inspected, but the automated suite is not yet reported as passing. The Vercel commit status also currently reports a deployment rate-limit failure, which is separate from the GitHub Actions workflow.
+
+## Five-minute appointment start intervals
+
+The farm has selected five-minute start-time intervals. The slot generator in `src/lib/pickup-slot-validation.mjs` creates start times aligned to the farm's opening time in five-minute steps, retaining only starts where the supplied 1–4-minute visit duration fits before closing.
+
+For a four-minute visit, the first weekday start is 11:00 a.m. and the last is 2:55 p.m.; on weekends the first start is 7:00 a.m. and the last is 5:55 p.m. The generated times are candidate starts only. A real booking service must still remove occupied/capacity-exhausted slots atomically and apply any configured lead time or blackout dates. The generator returns no starts for a supplied blackout date.
+
+The validator rejects start times that are not aligned to a five-minute interval from opening. Automated test coverage checks the weekday and weekend start counts and endpoints, alignment, blackout handling, and invalid duration.
