@@ -45,5 +45,7 @@ jobs:
         run: npm run test:booking-lifecycle
       - name: Verify booking persistence contract
         run: npm run test:booking-persistence-contract
+      - name: Verify Shopify webhook HMAC
+        run: npm run test:shopify-webhook-hmac
       - name: Verify booking persistence against PostgreSQL
         run: npm run test:booking-persistence-postgres
