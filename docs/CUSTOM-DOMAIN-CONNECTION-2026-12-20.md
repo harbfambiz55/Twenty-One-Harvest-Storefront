@@ -60,3 +60,12 @@ No email records or nameservers were changed. Do not replace the DNS zone or use
 ## Visual update — hero and farm story photography
 
 On 2026-12-20, the hero photograph was changed from the white-chicken coop image to the existing garden/harvest still-life image. The chicken photograph was moved to the Our Farm story section, so both existing images remain in use and no assets were replaced or generated. The hero's accessible image description was updated to describe the garden produce and harvest. Desktop and mobile hero background declarations were both updated. This is a presentation-only change; product imagery and product details remain unchanged.
+
+
+## Follow-up — photo deployment diagnosis
+
+A follow-up read on 2026-12-21 confirmed that the source changes are present on the repository's `main` branch, but Vercel production has not built them. The latest Vercel production deployment still points to commit `ab19209fc77a114c676d08b42a026401b9b34478`; no deployment record exists for the photo-change commit or the follow-up accessibility correction. This explains why the live photos did not change: the CSS and assets are committed in GitHub, but the live site is still serving an older build.
+
+The Our Farm image's accessible description was also corrected to describe the chicken-coop photograph. The current source now consistently describes the produce still-life as the hero image and the chicken-coop photograph as the Our Farm image. Commit: `1945b98fb5e227514324c7dac87e1767c8758616`.
+
+**Validation status:** source contents verified on `main`; Vercel production freshness failed (no deployment for current HEAD); live visual change therefore remains unverified. Do not report the photo swap as live until a READY production deployment is tied to the current commit and the public site is checked.
