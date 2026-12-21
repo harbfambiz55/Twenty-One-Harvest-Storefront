@@ -1,0 +1,55 @@
+import { FARM_PICKUP_HOURS } from './fulfillment-plan.mjs';
+
+const DAY_KEYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+
+function minutes(value) {
+  if (typeof value !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) {
+    throw new TypeError('Time must use 24-hour HH:MM format.');
+  }
+  const [hours, mins] = value.split(':').map(Number);
+  return hours * 60 + mins;
+}
+
+/**
+ * Validates a proposed local farm-pickup appointment.
+ * Requires explicit operational policy; no slot length or capacity is assumed.
+ */
+export function validatePickupSlot({ date, startTime, durationMinutes, remainingCapacity, blackoutDates = [] }) {
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new TypeError('Date must use YYYY-MM-DD format.');
+  }
+  const parsed = new Date(date + 'T12:00:00Z');
+  if (Number.isNaN(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== date) {
+    throw new TypeError('Date must be a valid calendar date.');
+  }
+  if (!Number.isInteger(durationMinutes) || durationMinutes < 1) {
+    throw new TypeError('A positive whole-number durationMinutes is required.');
+  }
+  if (!Number.isInteger(remainingCapacity) || remainingCapacity < 0) {
+    throw new TypeError('A non-negative whole-number remainingCapacity is required.');
+  }
+  if (!Array.isArray(blackoutDates) || blackoutDates.some((item) => typeof item !== 'string')) {
+    throw new TypeError('blackoutDates must be an array of date strings.');
+  }
+
+  const weekday = DAY_KEYS[parsed.getUTCDay()];
+  const hours = FARM_PICKUP_HOURS[weekday];
+  const start = minutes(startTime);
+  const end = start + durationMinutes;
+  const open = minutes(hours.open);
+  const close = minutes(hours.close);
+
+  let reason = null;
+  if (blackoutDates.includes(date)) reason = 'blackout-date';
+  else if (start < open || end > close) reason = 'outside-pickup-hours';
+  else if (remainingCapacity === 0) reason = 'fully-booked';
+
+  return Object.freeze({
+    valid: reason === null,
+    reason,
+    date,
+    startTime,
+    endTime: String(Math.floor(end / 60)).padStart(2, '0') + ':' + String(end % 60).padStart(2, '0'),
+    timeZone: FARM_PICKUP_HOURS.timeZone,
+  });
+}
