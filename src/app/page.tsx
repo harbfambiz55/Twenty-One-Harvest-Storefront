@@ -15,6 +15,24 @@ const offerings = [
   },
 ];
 
+function productEnquiryHref(productName: string) {
+  const subject = 'Farmstand enquiry: ' + productName;
+  const body = [
+    'Hello Twenty One Harvest Co.,',
+    '',
+    'I’m interested in: ' + productName + '.',
+    '',
+    'Please let me know about current availability and the next steps for ordering.',
+    'Preferred quantity / pack size:',
+    'Preferred pickup or delivery:',
+    'Additional details:',
+    '',
+    'Thank you!',
+  ].join('\\n');
+
+  return 'mailto:hello@twentyoneharvestco.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+
 export default function Home() {
   return (
     <main>
@@ -56,7 +74,7 @@ export default function Home() {
                 <p className="eyebrow">{item.availability}</p>
                 <h3>{item.name}</h3>
                 <p>{item.description}</p>
-                <div className="offering-bottom"><strong>{item.price}</strong><a href="#contact" aria-label={`Ask about ${item.name}`}>Ask about this ↗</a></div>
+                <div className="offering-bottom"><strong>{item.price}</strong><a href={productEnquiryHref(item.name)} aria-label={`Email the farm to ask about ${item.name}`}>Enquire ↗</a></div>
               </div>
             </article>
           ))}
