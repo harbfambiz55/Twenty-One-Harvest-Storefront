@@ -75,7 +75,7 @@ Inspected the live `public/images` directory on the repository's `main` branch. 
 
 The CSS now points the desktop and mobile hero to the uploaded coop photo, the egg card to the uploaded egg photo, and the Our Farm image to the uploaded desert harvest image. Hero text was changed to the cream palette for contrast against the photograph.
 
-**Remaining image dependency:** the current `public/images` directory does not contain a distinct processed/packaged whole-chicken product photo. The chicken product panel therefore remains a neutral placeholder rather than reusing an inappropriate egg, harvest, or live-flock image. Add the packaged chicken image to `public/images` when ready; then wire it to `.offering-image-02`.
+**Image dependency resolved:** `twenty-one-harvest-whole-chicken-neutral-studio.webp` is now present in `public/images` and wired to `.offering-image-02`.
 
 No family photo was added to the storefront.
 
