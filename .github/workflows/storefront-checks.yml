@@ -26,3 +26,5 @@ jobs:
         run: npm run test:fulfillment
       - name: Verify pickup slot validation
         run: npm run test:pickup-slots
+      - name: Verify booking lifecycle
+        run: npm run test:booking-lifecycle
