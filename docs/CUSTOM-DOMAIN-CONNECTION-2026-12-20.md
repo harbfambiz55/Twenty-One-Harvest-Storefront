@@ -76,3 +76,15 @@ The Our Farm image's accessible description was also corrected to describe the c
 The deployment investigation exposed a separate CI failure that was preventing the current main branch from reaching a clean validation state. The storefront asset test still asserted the former chicken-photo hero label after the hero image had been changed to the garden/harvest still-life. The implementation was correct; the regression was in the stale test expectation. Updated `scripts/verify-storefront-assets.mjs` to assert the new produce hero description and the corrected chicken-coop Our Farm description. Commit: `52a3e20a553a8c1195b0788085dea1c8d736783c`.
 
 **Validation:** the prior failing run's logs pinpointed the stale assertion. The corrected commit has been pushed; its CI result and Vercel deployment are pending readback. No deployment or live photo change is claimed yet.
+
+
+## Follow-up — approved homepage and Our Farm photography
+
+On 2026-12-21 the owner uploaded the two approved image assets to `public/images`:
+
+- `hero-garden-harvest.png` — revised sunset harvest still-life with apples, peaches, tomatillos, herbs, preserves and eggs. This replaces the prior hero image in both desktop and mobile CSS.
+- `family-photo.webp` — owner-supplied original family photograph. This replaces the chicken-coop image in the Our Farm section. The uploaded original is referenced directly; no image retouching or transformation was applied.
+
+The chicken-coop image remains in the repository for possible use elsewhere. The homepage hero and Our Farm accessibility descriptions were updated. The asset verification script now checks both named image files and their intended descriptive labels. Source commits: `b3bbaab521af2f651bbf979190eb0cba8359f0a6`, `e8f47c1bf24ae05e898971d130a1d8254ed463f0`, and `2dd4ced5f06b22ff973d3af1825e3f6d01b85b64`.
+
+**Validation status:** uploaded assets confirmed in GitHub; CSS and component references updated; automated CI and Vercel preview/production deployment are pending verification. No live deployment is claimed until a successful deployment containing these commits is confirmed.
