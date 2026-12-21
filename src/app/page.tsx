@@ -83,7 +83,7 @@ export default function Home() {
       </section>
 
       <section className="farm-story" id="our-farm" aria-labelledby="farm-story-title">
-        <div className="farm-story-image" role="img" aria-label="Desert harvest still life with flowers, fruit, herbs, garlic and farm eggs" />
+        <div className="farm-story-image" role="img" aria-label="White chickens standing in their sunlit farm coop" />
         <div className="farm-story-copy">
           <p className="eyebrow">OUR FARM</p>
           <h2 id="farm-story-title">A small, intentional farm.</h2>
