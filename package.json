@@ -10,7 +10,8 @@
     "test:assets": "node scripts/verify-storefront-assets.mjs",
     "test:fulfillment": "node scripts/test-fulfillment-plan.mjs",
     "test:pickup-slots": "node scripts/test-pickup-slot-validation.mjs",
-    "test:booking-lifecycle": "node scripts/test-booking-lifecycle.mjs"
+    "test:booking-lifecycle": "node scripts/test-booking-lifecycle.mjs",
+    "test:booking-persistence-contract": "node scripts/test-booking-persistence-contract.mjs"
   },
   "dependencies": {
     "next": "^15.5.9",
