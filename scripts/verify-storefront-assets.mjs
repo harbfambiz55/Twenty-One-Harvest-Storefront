@@ -34,6 +34,12 @@ if (!page.includes('mailto:hello@twentyoneharvestco.com?subject=')) {
 if (!page.includes('Preferred quantity / pack size:') || !page.includes('Preferred pickup or delivery:')) {
   errors.push('Product enquiry email is missing order detail prompts.');
 }
+if (!css.includes('.hero h1{color:#FFFDF6}') || !css.includes('color:#FFFDF6;font-size:15px')) {
+  errors.push('Hero heading and description must use a readable light text treatment.');
+}
+if (!css.includes('background-size:contain;background-position:center center')) {
+  errors.push('Our Farm family portrait must fit without cropping.');
+}
 if (!files.has('family-photo.webp')) {
   errors.push('Our Farm family photograph is missing from public/images.');
 }
