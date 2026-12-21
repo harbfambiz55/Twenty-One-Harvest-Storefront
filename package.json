@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:assets": "node scripts/verify-storefront-assets.mjs"
   },
   "dependencies": {
     "next": "^15.5.9",
