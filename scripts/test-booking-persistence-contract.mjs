@@ -10,6 +10,7 @@ const checks = [
   ['capacity enforcement', /v_active_count >= v_slot\.capacity/i],
   ['active booking states only', /status in \('pending', 'confirmed'\)/i],
   ['retry returns existing booking', /if found then[\s\S]*?return v_existing/i],
+  ['null transition inputs rejected', /if p_expected_version is null or p_to_status is null then[\s\S]*?using errcode = '22023'/i],
   ['version conflict protection', /v_current\.version <> p_expected_version/i],
   ['terminal transition restrictions', /v_current\.status = 'confirmed' and p_to_status in \('completed', 'cancelled'\)/i],
   ['cancellation reason constraint', /cancellation reason is required/i],
