@@ -56,3 +56,9 @@ The approved mockup shows a chicken among flowers for the hero and a harvest bas
 - The optimized derivatives are separate from and do not overwrite the original uploaded photos.
 - The current Next.js page still has CSS placeholder backgrounds. The next technical step is to add the WebP binaries to the Git repository and update the image elements/CSS to use them, then verify the Vercel build and desktop/mobile presentation.
 - Do not include the family portrait in the public asset bundle or storefront. It remains a protected personal asset and is excluded from the photo package.
+
+
+## Duplicate upload confirmation
+
+- The newly uploaded `IMG_0026_Original(1).jpeg` is byte-for-byte identical to the previously catalogued `IMG_0026_Original.jpeg` (SHA-256: `c6e6bdd4e8efe644a6ce38310caa3e4bcdf64416ea8af62b32095fcd27e0eccd`). It is the same authentic flock photograph, not a new distinct image.
+- The existing cleaned website photo set includes `twenty-one-harvest-co-farm-chickens-coop.webp` and `twenty-one-harvest-co-farm-flock.webp`, so the earlier cleaned/optimized work should be reused rather than repeated.
