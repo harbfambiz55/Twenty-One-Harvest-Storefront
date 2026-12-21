@@ -27,7 +27,7 @@ Capacity rows must be provisioned by an authorized operator. No default capacity
 ## Tests
 
 - `npm run test:booking-persistence-contract` checks critical SQL clauses statically.
-- `npm run test:booking-persistence-postgres` applies the migration to an isolated PostgreSQL test database and exercises concurrent duplicate retries, capacity enforcement, status/version transitions, cancellation/rebooking, null-input rejection, and closed-by-default ACLs.
+- `npm run test:booking-persistence-postgres` applies the migration to an isolated PostgreSQL test database and exercises concurrent duplicate retries, simultaneous distinct-order claims against a one-capacity slot (exactly one must win), capacity enforcement, status/version transitions, cancellation/rebooking, null-input rejection, and closed-by-default ACLs.
 - GitHub Actions provisions an ephemeral PostgreSQL 16 service for this integration test. It is discarded after the workflow and is not a hosted farm database.
 
 For a local run, provide a disposable PostgreSQL database through `DATABASE_URL`, then run `npm run test:booking-persistence-postgres`. The test creates the `farmstand` schema and tables and should never be pointed at a production database or either Gardence project.
