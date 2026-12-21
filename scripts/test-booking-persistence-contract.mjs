@@ -6,6 +6,7 @@ const checks = [
   ['unique idempotency key', /idempotency_key text not null unique/i],
   ['unique order/task identity', /unique\s*\(order_id, fulfillment_task_id\)/i],
   ['configured capacity row lock', /pickup_slot_capacity[\s\S]*?for update/i],
+  ['concurrent retry recheck after slot lock', /for update[\s\S]*?where idempotency_key = p_idempotency_key[\s\S]*?return v_existing[\s\S]*?select count\(\*\) into v_active_count/i],
   ['capacity enforcement', /v_active_count >= v_slot\.capacity/i],
   ['active booking states only', /status in \('pending', 'confirmed'\)/i],
   ['retry returns existing booking', /if found then[\s\S]*?return v_existing/i],
