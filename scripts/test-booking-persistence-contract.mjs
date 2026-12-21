@@ -16,6 +16,6 @@ const checks = [
   ['no customer PII columns', !/^\s*(?:email|phone|full_name|address)\s+text\b/im.test(sql)],
 ];
 for (const [label, pattern] of checks) {
-  assert.ok(typeof pattern === 'boolean' ? pattern : pattern.test(sql), \`Missing persistence contract: \${label}\`);
+  assert.ok(typeof pattern === 'boolean' ? pattern : pattern.test(sql), `Missing persistence contract: \${label}`);
 }
-console.log(\`Booking persistence contract tests passed: \${checks.length} checks.\`);
+console.log(`Booking persistence contract tests passed: \${checks.length} checks.`);
