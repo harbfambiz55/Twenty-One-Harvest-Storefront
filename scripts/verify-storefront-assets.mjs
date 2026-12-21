@@ -16,11 +16,11 @@ for (const reference of references) {
   if (!files.has(filename)) errors.push(`Missing image referenced by CSS: ${filename}`);
 }
 if (references.length < 4) errors.push(`Expected at least 4 local image references; found ${references.length}`);
-if (!page.includes('aria-label="Seasonal garden produce, herbs and farm harvest arranged in warm natural light"')) {
+if (!page.includes('aria-label="Garden harvest of apples, peaches, tomatillos and fresh herbs arranged at sunset"')) {
   errors.push('Hero image is missing its descriptive accessible label.');
 }
-if (!page.includes('aria-label="White chickens standing in their sunlit farm coop"')) {
-  errors.push('Our Farm chicken image is missing its descriptive accessible label.');
+if (!page.includes('aria-label="The Twenty One Harvest Co. family together outdoors in a pine forest"')) {
+  errors.push('Our Farm family image is missing its descriptive accessible label.');
 }
 if (!page.includes('Whole farm-raised chicken, prepared and packaged for farm pickup')) {
   errors.push('Chicken product image is missing its descriptive accessible label.');
@@ -34,8 +34,11 @@ if (!page.includes('mailto:hello@twentyoneharvestco.com?subject=')) {
 if (!page.includes('Preferred quantity / pack size:') || !page.includes('Preferred pickup or delivery:')) {
   errors.push('Product enquiry email is missing order detail prompts.');
 }
-if (files.has('HarbauerFam-27_Original.webp')) {
-  errors.push('Protected family portrait must not be present in public/images.');
+if (!files.has('family-photo.webp')) {
+  errors.push('Our Farm family photograph is missing from public/images.');
+}
+if (!files.has('hero-garden-harvest.png')) {
+  errors.push('Garden harvest hero photograph is missing from public/images.');
 }
 if (errors.length) {
   console.error('Storefront asset verification failed:');
