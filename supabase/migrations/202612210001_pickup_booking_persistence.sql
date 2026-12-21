@@ -95,6 +95,21 @@ begin
       using errcode = 'P0001';
   end if;
 
+  -- A concurrent retry may have passed the first lookup before the winning
+  -- transaction committed. Recheck after acquiring the slot lock so the retry
+  -- returns the winner even when that booking has filled the final place.
+  select * into v_existing
+  from farmstand.pickup_bookings
+  where idempotency_key = p_idempotency_key;
+
+  if found then
+    if v_existing.pickup_date <> p_pickup_date or v_existing.start_time <> p_start_time then
+      raise exception 'Idempotency key already used for a different slot'
+        using errcode = '23505';
+    end if;
+    return v_existing;
+  end if;
+
   select count(*) into v_active_count
   from farmstand.pickup_bookings
   where pickup_date = p_pickup_date and start_time = p_start_time
