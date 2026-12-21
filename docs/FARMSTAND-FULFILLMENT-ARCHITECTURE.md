@@ -38,7 +38,7 @@ The farm has confirmed the following pickup windows:
 
 These hours are stored in `FARM_PICKUP_HOURS` in `src/lib/fulfillment-plan.mjs`, using the farm's local Pacific time zone (`America/Los_Angeles`). The automated test asserts all seven day windows.
 
-The hours are approved operating windows, not a live appointment calendar. Slot duration, capacity, blackout dates, lead time, and booking-provider synchronization still need implementation and validation before customers can reserve a specific time.
+The hours are approved operating windows, not a live appointment calendar. The farm has confirmed that each pickup appointment takes less than five minutes. The validator accepts whole-minute durations from 1 through 4 and rejects 5 minutes or more. This is a validation ceiling, not a claim that appointments are exactly four minutes. Per-slot capacity, blackout dates, lead time, and booking-provider synchronization still need implementation and validation before customers can reserve a specific time.
 
 ## Decisions still required
 
@@ -56,9 +56,9 @@ No Shopify product status, price, inventory, delivery or pickup settings, calend
 
 `src/lib/pickup-slot-validation.mjs` adds a side-effect-free validator for a proposed appointment. It checks the requested local date/time against the confirmed weekday/weekend operating windows, requires an explicit slot duration and remaining capacity, and rejects blackout dates and fully booked slots.
 
-No slot duration, per-slot capacity, lead time, or blackout dates are hard-coded. Those values are deliberately required from a future booking configuration. The validator is not a calendar, does not reserve capacity, and must not be used as a substitute for an atomic booking operation in a backend.
+A proposed appointment duration must be explicitly supplied and must be 1–4 whole minutes, reflecting the confirmed under-five-minute visit length. Per-slot capacity, lead time, and blackout dates are deliberately required from a future booking configuration. The validator is not a calendar, does not reserve capacity, and must not be used as a substitute for an atomic booking operation in a backend.
 
-The test fixture exercises valid weekday/weekend appointments, opening/closing boundaries, blackout dates, zero capacity, malformed dates, missing duration, and invalid time strings.
+The test fixture exercises 1–4-minute appointments, rejection of 5-minute and zero-minute durations, valid weekday/weekend appointments, opening/closing boundaries, blackout dates, zero capacity, malformed dates, missing duration, and invalid time strings.
 
 ## Automated CI checks
 
