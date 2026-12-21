@@ -1,5 +1,13 @@
 import assert from 'node:assert/strict';
-import { buildFulfillmentPlan } from '../src/lib/fulfillment-plan.mjs';
+import { FARM_PICKUP_HOURS, buildFulfillmentPlan } from '../src/lib/fulfillment-plan.mjs';
+
+assert.equal(FARM_PICKUP_HOURS.timeZone, 'America/Los_Angeles');
+for (const day of ['monday', 'tuesday', 'wednesday', 'thursday', 'friday']) {
+  assert.deepEqual(FARM_PICKUP_HOURS[day], { open: '11:00', close: '15:00' });
+}
+for (const day of ['saturday', 'sunday']) {
+  assert.deepEqual(FARM_PICKUP_HOURS[day], { open: '07:00', close: '18:00' });
+}
 
 const eggs = buildFulfillmentPlan([{ product: 'eggs', quantity: 2 }]);
 assert.equal(eggs.orderType, 'eggs');
