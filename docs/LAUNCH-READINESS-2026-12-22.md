@@ -80,3 +80,35 @@ Activation is verified at the Shopify product status and publication mutation le
 1. Owner to approve publishing the temporary test item as UNLISTED at $1.00, or choose to perform a controlled real test purchase themselves.
 2. Review Shopify Admin Settings > Shipping and delivery and Settings > Payments for active methods, egg pickup, local delivery ZIP coverage, chicken shipping exclusion and tax behavior.
 3. Complete a controlled checkout only after the test item is unlisted and the checkout configuration is confirmed. No order, charge, refund or email was created during this preflight.
+
+
+## Deeper Shopify pickup and delivery audit — 2026-12-22
+
+### Current location
+- Active location: `Twenty One Harvest Co. Farm Pickup` (Pahrump, NV 89048).
+- `fulfillsOnlineOrders: true`; `shipsInventory: true`.
+- Local pickup settings exist, but the instructions field is empty and pickup time is `TWENTY_FOUR_HOURS`.
+
+### General delivery profile
+- `General profile` is the default profile and contains the eggs, chicken deposit and temporary test product.
+- `originLocationCount: 0`.
+- `locationsWithoutRatesCount: 1`.
+- `activeMethodDefinitionsCount: 0`.
+- `zoneCountryCount: 0`.
+- No profile location groups or delivery zones are configured in the returned profile data.
+
+### Launch risk
+- The default delivery profile currently reports no origin location, no active delivery methods and one location without rates. The eggs require shipping at the variant level. This strongly suggests checkout fulfillment options are not yet configured for the intended pickup/local-delivery model, but the actual checkout must be confirmed in Shopify Admin.
+- Local pickup settings currently say 24 hours and have no customer instructions. This does not reflect the farm's intended appointment-based pickup process (weekday 11am–3pm; weekends 7am–6pm) and could confuse customers if shown by Shopify.
+- No configuration was changed because delivery profiles, pickup instructions and fulfillment settings directly affect customer checkout and need merchant confirmation.
+
+### Required merchant decisions before configuration
+1. Confirm whether eggs should offer both farm pickup and local delivery to ZIP codes 89048 and 89060 at $5/order, with no shipping outside those areas.
+2. Confirm whether the custom appointment scheduler is the only pickup-time selector, or whether Shopify's built-in pickup availability should also be shown.
+3. Confirm the pickup instructions shown to customers (for example, that the customer must schedule a pickup after checkout); do not expose a street address in public checkout instructions unless the owner explicitly approves.
+4. Chicken remains farm pickup only after harvest; no shipping method should be offered for the chicken deposit.
+
+### Validation status
+- CI for commit `7873bd7f4a44a2baddb542ce97f1413a45f22019` completed successfully.
+- Vercel production deployment for that commit is `READY`.
+- No test checkout, order, charge, refund, delivery-profile change or customer email was performed.
