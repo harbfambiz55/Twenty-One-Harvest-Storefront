@@ -131,3 +131,10 @@ This restores the approved hierarchy: deep green hero, cream typography, terraco
 - Changed the “Connect with the farm” link to warm-cream text with a matching underline against the deep-olive Our Farm section.
 - Added a muted dusty-rose hover state for clear interaction feedback.
 - Added an automated assertion for the link's contrast styling.
+
+
+## Family photo framing adjustment — 2026-12-21
+
+- Changed the Our Farm family photograph from `background-size: contain` to `cover` so it fills the warm-cream frame rather than leaving unused bands around the image.
+- Applied the same cover treatment on mobile. This intentionally crops the outer edges as needed to fill the 5:4 frame; the source family photo file itself remains unchanged.
+- Updated the asset verification assertion to require the fill treatment.
