@@ -67,6 +67,12 @@ if (!css.includes('--sage:#AAB694') || !css.includes('--terra:#B85F43') || !css.
   errors.push('The stronger approved olive, sage, terracotta, cream and harvest-green palette must be visibly represented across the page.');
 }
 
-if (!css.includes('background:#B85F43') || !css.includes('color:#F4EBDD')) {
-  errors.push('Our Farm and Contact sections must use terracotta backgrounds with warm cream readable text.');
+if (!css.includes('background:#303D2B') || !css.includes('color:#F4EBDD')) {
+  errors.push('Our Farm and Contact sections must use deep olive backgrounds with warm cream readable text.');
+}
+if (page.includes('✳') || page.includes('<i aria-hidden=\"true\">')) {
+  errors.push('The wordmark must not include the decorative star/asterisk.');
+}
+if (!css.includes('@media(max-width:760px)') || !css.includes('background-color:#4B593E')) {
+  errors.push('Mobile must retain the same deep-olive hero framing as desktop.');
 }
