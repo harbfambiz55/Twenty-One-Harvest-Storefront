@@ -67,7 +67,7 @@ if (!css.includes('--sage:#A0AE89') || !css.includes('--terra:#B85F43') || !css.
   errors.push('The stronger approved olive, sage, terracotta, cream and harvest-green palette must be visibly represented across the page.');
 }
 
-if (!css.includes('background:#A0AE89') || !css.includes('color:#F4EBDD')) {
+if (!css.includes('background:#4B593E') || !css.includes('color:#F4EBDD')) {
   errors.push('Our Farm and Contact sections must use deep olive backgrounds with warm cream readable text.');
 }
 if (page.includes('✳') || page.includes('<i aria-hidden=\"true\">')) {
@@ -78,7 +78,7 @@ if (!css.includes('@media(max-width:760px)') || !css.includes('background-color:
 }
 
 if (!/\.farm-story\{[^}]*background:#303D2B/.test(css) || !/\.pickup-strip\{[^}]*background:#303D2B/.test(css)) {
-  errors.push('Both Our Farm and Contact sections must use the deep-olive background.');
+  errors.push('Both Our Farm and Contact sections must use the specified deep-olive background.');
 }
 
 if (!css.includes('.farm-story-copy .text-link{color:#F4EBDD;border-color:#F4EBDD}')) {
@@ -87,4 +87,11 @@ if (!css.includes('.farm-story-copy .text-link{color:#F4EBDD;border-color:#F4EBD
 
 if (!/\.farm-story-image\{[^}]*background-size:cover;[^}]*background-position:center 38%/.test(css)) {
   errors.push('The Our Farm family photo must use a moderate crop with the focal point positioned higher in frame.');
+}
+
+if (!/\.site-header\{[^}]*background:#A0AE89/.test(css)) {
+  errors.push('The header behind the wordmark and navigation must use sage #A0AE89.');
+}
+if (!/\.farm-story\{[^}]*background:#4B593E/.test(css) || !/\.pickup-strip\{[^}]*background:#4B593E/.test(css)) {
+  errors.push('Our Farm and Contact must use deep olive #4B593E.');
 }
