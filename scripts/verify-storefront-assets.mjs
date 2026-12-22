@@ -95,3 +95,7 @@ if (!/\.site-header\{[^}]*background:#A0AE89/.test(css)) {
 if (!/\.farm-story\{[^}]*background:#4B593E/.test(css) || !/\.pickup-strip\{[^}]*background:#4B593E/.test(css)) {
   errors.push('Our Farm and Contact must use deep olive #4B593E.');
 }
+
+if (!css.includes('background-size:100% auto;background-position:center center') || !/\.farm-story\{grid-template-columns:1fr;[^}]*background:#A0AE89/.test(css)) {
+  errors.push('Mobile hero must use the larger image scale and mobile Our Farm must use sage #A0AE89.');
+}
