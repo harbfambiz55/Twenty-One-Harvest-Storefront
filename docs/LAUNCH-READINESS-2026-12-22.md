@@ -158,3 +158,13 @@ Owner confirmed:
 - Dynamic tokens (`customer_first_name`, `order_number`, `order_items`, `order_total`, `calendly_pickup_link`) must be HTML-escaped and populated server-side. The email provider must conditionally show the pickup block only for farm-pickup orders and omit the Calendly link for delivery orders; current static template contains both explanatory sections.
 - Added `scripts/test-egg-email-template.mjs` and npm script `test:egg-email-template` to assert palette, required fields, scheduling link placeholder, pickup hours, delivery ZIPs, contact details, table-based structure, and absence of scripts/remote background imagery.
 - Template is a source artifact only: it is not installed in Shopify notifications, not connected to a sending provider, and no customer emails have been sent. The email copy has not yet been previewed in Gmail/Apple Mail/Outlook. A real test send is still required after a sender/provider is configured.
+
+
+## Fulfillment-aware email rendering and sender readiness — 2026-12-22
+
+- Owner confirmed that automated farm emails should use `hello@twentyoneharvestco.com` as the sender.
+- Added `src/lib/egg-order-email.mjs`, a provider-neutral renderer that validates required order fields and fulfillment method, HTML-escapes customer/order values, requires an HTTPS Calendly URL on the official Calendly domain for farm-pickup orders, and renders exactly one fulfillment section.
+- Updated `emails/egg-order-confirmation.html` with explicit conditional sections. Farm pickup emails include the scheduling CTA and hours but omit delivery text. Local-delivery emails include ZIP restrictions but omit all Calendly content.
+- Extended `scripts/test-egg-email-template.mjs` to verify both rendering paths, escaping, and rejection of invalid fulfillment types or non-Calendly links. Existing npm script `test:egg-email-template` runs these checks.
+- Sender readiness: `hello@twentyoneharvestco.com` is the approved From address, but no transactional email provider/API credentials or verified sending domain are configured in the storefront. A Hostinger Mail connection has been suggested for mailbox access; connecting a mailbox alone does not establish a secure Shopify webhook-triggered transactional sending integration. No test email or customer email was sent.
+- The template/renderer remain provider-neutral and are not wired to Shopify notifications or live order events. Next step is selecting and configuring a transactional sending channel, verifying sender/domain authentication, then adding an idempotent paid-order trigger and sending a controlled test to the owner before enabling customer sends.
