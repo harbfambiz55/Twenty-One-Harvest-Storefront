@@ -34,8 +34,8 @@ if (page.includes('productEnquiryHref') || page.includes('Enquire ↗')) {
 if (!css.includes('.hero h1{color:#FFFDF6}') || !css.includes('color:#FFFDF6;font-size:15px')) {
   errors.push('Hero heading and description must use a readable light text treatment.');
 }
-if (!css.includes('background-size:contain;background-position:center') || !css.includes('aspect-ratio:5/4') || !css.includes('border:16px solid var(--cream)')) {
-  errors.push('Our Farm family portrait must fit without cropping inside the framed editorial layout.');
+if (!css.includes('background-size:cover;background-position:center') || !css.includes('aspect-ratio:5/4') || !css.includes('border:16px solid var(--cream)')) {
+  errors.push('Our Farm family portrait must fill the frame inside the framed editorial layout.');
 }
 if (!css.includes('background-color:var(--sage);background-image:linear-gradient(90deg') || !css.includes('background-size:78% auto;background-position:center 48%')) {
   errors.push('Desktop hero side bands must use the site sage palette and the more zoomed-out framing.');
