@@ -169,3 +169,10 @@ This restores the approved hierarchy: deep green hero, cream typography, terraco
 - Matched desktop Our Farm section to mobile sage `#A0AE89`, with dark green typography and terracotta link accents.
 - Increased desktop hero image scale from 78% to 100%, matching the mobile image scale. Desktop/mobile retain their distinct text-overlay direction and layout behavior, but share the same image scale and hero surround.
 - Updated automated checks to require the desktop sage background and 100% hero image scale.
+
+
+## Launch verification repair — 2026-12-22
+
+- Replaced stale asset/design assertions that still expected an earlier 78% desktop and 72% mobile hero, as well as obsolete deep-olive Our Farm styling.
+- The asset check now validates the current approved design: sage `#A0AE89` for header, Farmstand and Our Farm on desktop; deep olive `#4B593E` for Contact; 100% hero image scale on desktop and mobile; current family-photo framing; accessible image labels; and Shopify product links.
+- This change repairs the test specification rather than reverting the approved visual design. CI must pass on the new commit before this task is considered complete.
