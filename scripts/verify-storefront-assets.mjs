@@ -66,3 +66,7 @@ if (errors.length) {
 if (!css.includes('--sage:#AAB694') || !css.includes('--terra:#B85F43') || !css.includes('background:#4B593E') || !css.includes('background:#AAB694') || !css.includes('background:#AAB694') || !css.includes('background:#303D2B;border-top:5px solid #B85F43')) {
   errors.push('The stronger approved olive, sage, terracotta, cream and harvest-green palette must be visibly represented across the page.');
 }
+
+if (!css.includes('background:#B85F43') || !css.includes('color:#F4EBDD')) {
+  errors.push('Our Farm and Contact sections must use terracotta backgrounds with warm cream readable text.');
+}
