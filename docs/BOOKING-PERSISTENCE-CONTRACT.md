@@ -86,3 +86,17 @@ The storefront CTA update now points egg and chicken cards to their existing Sho
 - Made section accents, product-card borders and photo dividers more apparent; used terracotta for the contact action and the footer's top accent; retained a deep-green footer.
 - Kept the editorial serif/sans typography, authentic farm photography and restrained decoration. No additional floral ornamentation was introduced.
 - Updated automated checks to enforce the palette and the new family-photo frame token. Build validation and desktop/mobile visual review remain necessary before launch.
+
+
+## Stronger color correction — 2026-12-21
+
+The prior palette pass remained too pale compared with the approved mockup. The stronger treatment now uses:
+
+- Deep olive hero surround: `#4B593E`, with warm cream hero typography.
+- Warm cream foundation: `#F4EBDD`.
+- More saturated sage: `#AAB694`, with a deeper sage divider `#7E8F69`.
+- Muted terracotta: `#B85F43`, with a dusty rose contact section `#D7A99B`.
+- Deep harvest green: `#303D2B`, used for footer and structural contrast.
+- The farmstand is now a clear sage field (`#DDE2D1`) rather than a near-cream wash; product cards remain warm cream with stronger borders and terracotta image dividers.
+
+This restores the approved hierarchy: deep green hero, cream typography, terracotta/rose accents, and alternating cream and sage sections. Automated checks were updated to enforce the stronger color values. Final visual review is still required.
