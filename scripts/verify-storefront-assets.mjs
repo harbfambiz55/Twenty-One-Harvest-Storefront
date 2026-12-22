@@ -34,7 +34,7 @@ if (page.includes('productEnquiryHref') || page.includes('Enquire ↗')) {
 if (!css.includes('.hero h1{color:#FFFDF6}') || !css.includes('color:#FFFDF6;font-size:15px')) {
   errors.push('Hero heading and description must use a readable light text treatment.');
 }
-if (!css.includes('background-size:contain;background-position:center') || !css.includes('aspect-ratio:5/4') || !css.includes('border:16px solid #F6F3EA')) {
+if (!css.includes('background-size:contain;background-position:center') || !css.includes('aspect-ratio:5/4') || !css.includes('border:16px solid var(--cream)')) {
   errors.push('Our Farm family portrait must fit without cropping inside the framed editorial layout.');
 }
 if (!css.includes('background-color:var(--sage);background-image:linear-gradient(90deg') || !css.includes('background-size:78% auto;background-position:center 48%')) {
@@ -61,4 +61,8 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log(`Storefront asset verification passed: ${references.length} CSS image references resolve; key image descriptions are present; protected family portrait is absent.`);
+}
+
+if (!css.includes('--sage:#DCE2D2') || !css.includes('--terra:#B86B4E') || !css.includes('background:#E9D9C9') || !css.includes('background:var(--green);border-top:4px solid var(--terra)')) {
+  errors.push('The approved sage, terracotta, cream and harvest-green palette must be visibly represented across the page.');
 }
