@@ -31,15 +31,20 @@ Provider-neutral HTML template. Replace {{...}} tokens server-side and HTML-esca
               <p style="margin:10px 0 0;font-size:14px;line-height:1.8;color:#303D2B;"><strong>Order number:</strong> {{ order_number }}<br><strong>Items:</strong> {{ order_items }}<br><strong>Total paid:</strong> {{ order_total }}</p>
             </td></tr>
           </table>
+          {{#if farm_pickup}}
           <h2 style="margin:26px 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:normal;color:#303D2B;">If you selected farm pickup</h2>
           <p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#303D2B;">Please use the scheduling link below to choose a pickup time:</p>
           <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0 22px;"><tr><td bgcolor="#4B593E" style="border:1px solid #4B593E;"><a href="{{ calendly_pickup_link }}" style="display:inline-block;padding:14px 22px;font-size:12px;line-height:1.2;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#F4EBDD;text-decoration:none;">Schedule your farm pickup</a></td></tr></table>
           <p style="margin:0 0 6px;font-size:14px;line-height:1.7;color:#303D2B;"><strong>Pickup hours</strong></p>
           <p style="margin:0 0 16px;font-size:14px;line-height:1.8;color:#303D2B;">Monday–Friday: 11:00 AM–3:00 PM<br>Saturday–Sunday: 7:00 AM–6:00 PM</p>
           <p style="margin:0 0 18px;font-size:14px;line-height:1.7;color:#303D2B;">Once your appointment is booked, you'll receive a separate pickup confirmation with the details.</p>
+          {{/if}}
+          {{#if local_delivery}}
           <div style="height:1px;background-color:#A0AE89;margin:24px 0;"></div>
+
           <h2 style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:normal;color:#303D2B;">If you selected local delivery</h2>
           <p style="margin:0 0 18px;font-size:14px;line-height:1.7;color:#303D2B;">We'll use the delivery address provided at checkout. Local delivery is available only within ZIP codes 89048 and 89060.</p>
+          {{/if}}
           <p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#303D2B;">If you have any questions about your order, simply reply to this email or contact us at <a href="mailto:hello@twentyoneharvestco.com" style="color:#8F4A35;text-decoration:underline;">hello@twentyoneharvestco.com</a>.</p>
           <p style="margin:0 0 8px;font-size:14px;line-height:1.7;color:#303D2B;">Thank you for choosing local food and supporting our farm. We appreciate having you at our table.</p>
           <p style="margin:18px 0 28px;font-size:14px;line-height:1.7;color:#303D2B;">Warmly,<br><strong>Twenty One Harvest Co.</strong></p>
