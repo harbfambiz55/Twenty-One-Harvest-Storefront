@@ -99,3 +99,7 @@ if (!/\.farm-story\{[^}]*background:#4B593E/.test(css) || !/\.pickup-strip\{[^}]
 if (!css.includes('background-size:100% auto;background-position:center center') || !/\.farm-story\{grid-template-columns:1fr;[^}]*background:#A0AE89/.test(css)) {
   errors.push('Mobile hero must use the larger image scale and mobile Our Farm must use sage #A0AE89.');
 }
+
+if (!/\.farm-story\{[^}]*background:#A0AE89/.test(css) || !css.includes('background-size:100% auto;background-position:center 48%')) {
+  errors.push('Desktop Our Farm must match the mobile sage foundation and larger hero image scale.');
+}
