@@ -155,3 +155,10 @@ This restores the approved hierarchy: deep green hero, cream typography, terraco
 - Set both Our Farm and Contact sections to deep olive `#4B593E` with warm cream text and link contrast.
 - Kept mobile and desktop on the same color rules; responsive differences remain limited to layout and spacing.
 - Updated automated assertions for the exact header, Our Farm and Contact color values.
+
+
+## Mobile Our Farm and hero adjustment — 2026-12-21
+
+- On mobile only, the Our Farm section background is sage `#A0AE89`; desktop Our Farm remains deep olive `#4B593E` as previously requested. The mobile Our Farm text and link colors switch to dark green/terracotta for contrast on sage.
+- Increased mobile hero image scale from `72%` to `100%` so more of the hero area is occupied by the harvest photograph.
+- Added automated assertions for the mobile hero image scale and sage Our Farm background.
