@@ -1,0 +1,55 @@
+<!--
+Twenty One Harvest Co. — egg order confirmation email
+Provider-neutral HTML template. Replace {{...}} tokens server-side and HTML-escape customer/order values.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>Your Twenty One Harvest Co. egg order is confirmed</title>
+</head>
+<body style="margin:0;padding:0;background-color:#A0AE89;font-family:Arial,Helvetica,sans-serif;color:#303D2B;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Your egg order is confirmed. Thank you for supporting Twenty One Harvest Co.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#A0AE89;padding:28px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#F4EBDD;border:1px solid #71835E;">
+        <tr><td style="background-color:#4B593E;padding:30px 32px;text-align:center;border-bottom:5px solid #B85F43;">
+          <div style="font-family:Georgia,'Times New Roman',serif;font-size:25px;line-height:1.2;letter-spacing:2px;color:#F4EBDD;">TWENTY ONE HARVEST CO.</div>
+          <div style="margin-top:8px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#DCE4D3;">Rooted in the desert · Grown with care</div>
+        </td></tr>
+        <tr><td style="padding:34px 36px 12px;">
+          <div style="font-size:10px;line-height:1.4;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:#B85F43;">ORDER CONFIRMATION</div>
+          <h1 style="margin:10px 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.2;font-weight:normal;color:#303D2B;">Your egg order is confirmed</h1>
+          <p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:#303D2B;">Hello {{ customer_first_name }},</p>
+          <p style="margin:0 0 18px;font-size:15px;line-height:1.7;color:#303D2B;">Thank you for your order and for supporting Twenty One Harvest Co.! Your egg order has been received and your payment is confirmed.</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0;background-color:#E5EADc;border-left:4px solid #71835E;">
+            <tr><td style="padding:18px 20px;">
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:20px;color:#303D2B;">Your order</div>
+              <p style="margin:10px 0 0;font-size:14px;line-height:1.8;color:#303D2B;"><strong>Order number:</strong> {{ order_number }}<br><strong>Items:</strong> {{ order_items }}<br><strong>Total paid:</strong> {{ order_total }}</p>
+            </td></tr>
+          </table>
+          <h2 style="margin:26px 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:normal;color:#303D2B;">If you selected farm pickup</h2>
+          <p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#303D2B;">Please use the scheduling link below to choose a pickup time:</p>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0 22px;"><tr><td bgcolor="#4B593E" style="border:1px solid #4B593E;"><a href="{{ calendly_pickup_link }}" style="display:inline-block;padding:14px 22px;font-size:12px;line-height:1.2;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#F4EBDD;text-decoration:none;">Schedule your farm pickup</a></td></tr></table>
+          <p style="margin:0 0 6px;font-size:14px;line-height:1.7;color:#303D2B;"><strong>Pickup hours</strong></p>
+          <p style="margin:0 0 16px;font-size:14px;line-height:1.8;color:#303D2B;">Monday–Friday: 11:00 AM–3:00 PM<br>Saturday–Sunday: 7:00 AM–6:00 PM</p>
+          <p style="margin:0 0 18px;font-size:14px;line-height:1.7;color:#303D2B;">Once your appointment is booked, you'll receive a separate pickup confirmation with the details.</p>
+          <div style="height:1px;background-color:#A0AE89;margin:24px 0;"></div>
+          <h2 style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:normal;color:#303D2B;">If you selected local delivery</h2>
+          <p style="margin:0 0 18px;font-size:14px;line-height:1.7;color:#303D2B;">We'll use the delivery address provided at checkout. Local delivery is available only within ZIP codes 89048 and 89060.</p>
+          <p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#303D2B;">If you have any questions about your order, simply reply to this email or contact us at <a href="mailto:hello@twentyoneharvestco.com" style="color:#8F4A35;text-decoration:underline;">hello@twentyoneharvestco.com</a>.</p>
+          <p style="margin:0 0 8px;font-size:14px;line-height:1.7;color:#303D2B;">Thank you for choosing local food and supporting our farm. We appreciate having you at our table.</p>
+          <p style="margin:18px 0 28px;font-size:14px;line-height:1.7;color:#303D2B;">Warmly,<br><strong>Twenty One Harvest Co.</strong></p>
+        </td></tr>
+        <tr><td style="background-color:#4B593E;border-top:5px solid #B85F43;padding:18px 30px;text-align:center;">
+          <div style="font-family:Georgia,'Times New Roman',serif;font-size:16px;letter-spacing:1px;color:#F4EBDD;">TWENTY ONE HARVEST CO.</div>
+          <div style="margin-top:5px;font-size:11px;color:#DCE4D3;">Thank you for supporting our farm.</div>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
