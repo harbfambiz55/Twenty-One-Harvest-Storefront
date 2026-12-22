@@ -77,3 +77,12 @@ The storefront CTA update now points egg and chicken cards to their existing Sho
 - Gave the pickup/contact section a muted sage background and finished the footer in deep harvest green with cream/sage text and a terracotta top accent.
 - Preserved the existing family photo, hero asset, product images, copy, and direct Shopify product links. No products or theme settings were published or activated.
 - Updated automated asset verification to assert the sage hero background. The GitHub workflow is the validation gate; visual balance still requires a browser review at desktop and mobile sizes.
+
+
+## Approved mockup palette pass — 2026-12-21
+
+- Re-established the approved warm cream, sage, harvest-green and muted terracotta palette with more visible contrast rather than near-neutral background washes.
+- Updated the primary sage to `#DCE2D2`, deep harvest green to `#26382D`, and muted terracotta to `#B86B4E`; warm cream is `#F7F2E7`.
+- Made section accents, product-card borders and photo dividers more apparent; used terracotta for the contact action and the footer's top accent; retained a deep-green footer.
+- Kept the editorial serif/sans typography, authentic farm photography and restrained decoration. No additional floral ornamentation was introduced.
+- Updated automated checks to enforce the palette and the new family-photo frame token. Build validation and desktop/mobile visual review remain necessary before launch.
