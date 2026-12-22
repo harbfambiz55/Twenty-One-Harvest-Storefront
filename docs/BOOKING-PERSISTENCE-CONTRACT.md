@@ -138,3 +138,12 @@ This restores the approved hierarchy: deep green hero, cream typography, terraco
 - Changed the Our Farm family photograph from `background-size: contain` to `cover` so it fills the warm-cream frame rather than leaving unused bands around the image.
 - Applied the same cover treatment on mobile. This intentionally crops the outer edges as needed to fill the 5:4 frame; the source family photo file itself remains unchanged.
 - Updated the asset verification assertion to require the fill treatment.
+
+
+## Darker sage and family photo crop revision — 2026-12-21
+
+- Set the sage token to a deeper, more grounded sage `#A0AE89` with a deeper divider `#71835E`.
+- Applied the darker sage to the Farmstand, Our Farm and Contact section backgrounds and product image backplates, preserving warm cream cards and typography.
+- Changed Our Farm and Contact from deep olive back to sage as requested; the hero and footer retain deep olive/harvest green for contrast.
+- Kept the family photo at `cover` to reduce empty frame space, but moved the crop focal point to `center 38%` on desktop and mobile so the crop is less likely to cut off the important upper portion. Original photo remains unchanged.
+- Updated automated assertions for the darker sage and crop position.
