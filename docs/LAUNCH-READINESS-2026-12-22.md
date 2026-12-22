@@ -54,3 +54,29 @@ Owner explicitly approved activation of the egg and chicken listings. Both produ
 - Chicken deposit: https://my8q-mk61zz-2e.myshopify.com/products/whole-farm-raised-chicken-pre-order — $10.00 deposit, inventory 35; final price remains $6.99/lb as stated in the description.
 
 Activation is verified at the Shopify product status and publication mutation level. A live customer checkout has not been completed, so payment, pickup/delivery availability, tax calculation, and confirmation emails remain to be tested. No test order or payment was created.
+
+
+## Checkout configuration preflight — 2026-12-22
+
+### Temporary test product
+- Created `TEMPORARY CHECKOUT TEST — DO NOT PURCHASE` as a DRAFT product (GID `gid://shopify/Product/16076639994016`, handle `temporary-checkout-test-do-not-purchase`).
+- Initial variant is $0.00, taxable, shipping-required, and inventory is untracked. The product remains unpublished and cannot be purchased.
+- Publishing as UNLISTED at a temporary $1 price was not performed; explicit owner approval is still required because this exposes a purchasable item and changes its price/publication state.
+
+### Fulfillment configuration facts retrieved
+- Active farm location: `Twenty One Harvest Co. Farm Pickup` (GID `gid://shopify/Location/123530543264`).
+- One delivery profile exists: `General profile` (GID `gid://shopify/DeliveryProfile/146195284128`).
+- Egg variants are taxable, inventory-tracked, and marked `requiresShipping: true`.
+- Chicken deposit variant is non-taxable, inventory-tracked, and marked `requiresShipping: false`.
+- Store payment settings query returned no supported digital wallets. This does not establish which card/payment gateways are enabled; those must be checked in Shopify Admin or with a real checkout.
+
+### Findings / risks
+- Egg variants being marked as shipping-required means Shopify may present shipping/delivery choices unless the delivery profile and local pickup configuration explicitly constrain checkout. The actual customer-facing choices have not yet been verified.
+- Chicken deposit has shipping disabled, consistent with farm-pickup-only intent.
+- The general delivery profile and ZIP-specific local delivery rates/areas are not fully verified; the profile query schema did not provide a safe, unambiguous read of every nested delivery zone in this audit. No delivery settings were changed.
+- Product pages were not accessible to the web inspection client, so public rendering and checkout availability remain unconfirmed despite ACTIVE status and Online Store publication.
+
+### Next verification steps
+1. Owner to approve publishing the temporary test item as UNLISTED at $1.00, or choose to perform a controlled real test purchase themselves.
+2. Review Shopify Admin Settings > Shipping and delivery and Settings > Payments for active methods, egg pickup, local delivery ZIP coverage, chicken shipping exclusion and tax behavior.
+3. Complete a controlled checkout only after the test item is unlisted and the checkout configuration is confirmed. No order, charge, refund or email was created during this preflight.
