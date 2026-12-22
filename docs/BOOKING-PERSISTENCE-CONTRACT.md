@@ -147,3 +147,11 @@ This restores the approved hierarchy: deep green hero, cream typography, terraco
 - Changed Our Farm and Contact from deep olive back to sage as requested; the hero and footer retain deep olive/harvest green for contrast.
 - Kept the family photo at `cover` to reduce empty frame space, but moved the crop focal point to `center 38%` on desktop and mobile so the crop is less likely to cut off the important upper portion. Original photo remains unchanged.
 - Updated automated assertions for the darker sage and crop position.
+
+
+## Header and section color mapping — 2026-12-21
+
+- Changed the header strip behind the Twenty One Harvest Co. wordmark and navigation to sage `#A0AE89`, matching the user's screenshot reference.
+- Set both Our Farm and Contact sections to deep olive `#4B593E` with warm cream text and link contrast.
+- Kept mobile and desktop on the same color rules; responsive differences remain limited to layout and spacing.
+- Updated automated assertions for the exact header, Our Farm and Contact color values.
