@@ -76,3 +76,7 @@ if (page.includes('✳') || page.includes('<i aria-hidden=\"true\">')) {
 if (!css.includes('@media(max-width:760px)') || !css.includes('background-color:#4B593E')) {
   errors.push('Mobile must retain the same deep-olive hero framing as desktop.');
 }
+
+if (!/\.farm-story\{[^}]*background:#303D2B/.test(css) || !/\.pickup-strip\{[^}]*background:#303D2B/.test(css)) {
+  errors.push('Both Our Farm and Contact sections must use the deep-olive background.');
+}
