@@ -115,3 +115,12 @@ This restores the approved hierarchy: deep green hero, cream typography, terraco
 - Changed both the Our Farm story section and the Contact section background to the approved terracotta `#B85F43`.
 - Set the Contact heading and supporting paragraph to warm cream `#F4EBDD` for contrast. The Our Farm story retains its existing text hierarchy and warm-cream photo mat.
 - Updated automated checks to require terracotta and warm-cream contrast. Desktop/mobile visual review remains required.
+
+
+## Wordmark and deep-olive section correction — 2026-12-21
+
+- Removed the decorative star/asterisk beside the Twenty One Harvest Co. wordmark.
+- Changed both Our Farm and Contact section backgrounds from terracotta to deep olive `#303D2B`; warm cream is used for supporting copy and headings to preserve contrast.
+- Kept the terracotta as a restrained accent rather than a large section background.
+- Confirmed the mobile stylesheet inherits the same design tokens and deep-olive section colors as desktop; only layout and spacing change at the mobile breakpoint. The hero's exposed side fill remains deep olive on mobile as on desktop.
+- Updated automated checks for the wordmark, deep-olive backgrounds and mobile palette consistency.
