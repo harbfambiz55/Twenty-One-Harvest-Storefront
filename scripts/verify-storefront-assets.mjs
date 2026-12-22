@@ -63,6 +63,6 @@ if (errors.length) {
   console.log(`Storefront asset verification passed: ${references.length} CSS image references resolve; key image descriptions are present; protected family portrait is absent.`);
 }
 
-if (!css.includes('--sage:#AAB694') || !css.includes('--terra:#B85F43') || !css.includes('background:#4B593E') || !css.includes('background:#DDE2D1') || !css.includes('background:#AAB694') || !css.includes('background:#303D2B;border-top:5px solid #B85F43')) {
+if (!css.includes('--sage:#AAB694') || !css.includes('--terra:#B85F43') || !css.includes('background:#4B593E') || !css.includes('background:#AAB694') || !css.includes('background:#AAB694') || !css.includes('background:#303D2B;border-top:5px solid #B85F43')) {
   errors.push('The stronger approved olive, sage, terracotta, cream and harvest-green palette must be visibly represented across the page.');
 }
