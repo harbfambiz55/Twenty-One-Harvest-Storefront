@@ -124,3 +124,10 @@ This restores the approved hierarchy: deep green hero, cream typography, terraco
 - Kept the terracotta as a restrained accent rather than a large section background.
 - Confirmed the mobile stylesheet inherits the same design tokens and deep-olive section colors as desktop; only layout and spacing change at the mobile breakpoint. The hero's exposed side fill remains deep olive on mobile as on desktop.
 - Updated automated checks for the wordmark, deep-olive backgrounds and mobile palette consistency.
+
+
+## Our Farm link contrast — 2026-12-21
+
+- Changed the “Connect with the farm” link to warm-cream text with a matching underline against the deep-olive Our Farm section.
+- Added a muted dusty-rose hover state for clear interaction feedback.
+- Added an automated assertion for the link's contrast styling.
