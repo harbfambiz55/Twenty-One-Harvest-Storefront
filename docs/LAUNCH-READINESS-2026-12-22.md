@@ -149,3 +149,12 @@ Owner confirmed:
 - Verify Shopify order metadata can pass the order number/customer email into Calendly, ideally through a required order-number question or booking form integration.
 - Complete a controlled booking and confirm invitee/host notifications before enabling automatic emails.
 - Owner still needs to approve the drafted egg confirmation email; it has not been sent or installed.
+
+
+## Branded egg order confirmation email — 2026-12-22
+
+- Added `emails/egg-order-confirmation.html`, a provider-neutral, responsive HTML email template matching the storefront palette: sage `#A0AE89`, warm cream `#F4EBDD`, deep olive `#4B593E`, terracotta `#B85F43`, and harvest green `#303D2B`.
+- Uses Georgia serif headings/wordmark and email-safe inline styles, table layout, text-first content and a high-contrast scheduling CTA. Includes order summary, Calendly link placeholder, approved pickup hours, local delivery ZIP restriction and farm contact address.
+- Dynamic tokens (`customer_first_name`, `order_number`, `order_items`, `order_total`, `calendly_pickup_link`) must be HTML-escaped and populated server-side. The email provider must conditionally show the pickup block only for farm-pickup orders and omit the Calendly link for delivery orders; current static template contains both explanatory sections.
+- Added `scripts/test-egg-email-template.mjs` and npm script `test:egg-email-template` to assert palette, required fields, scheduling link placeholder, pickup hours, delivery ZIPs, contact details, table-based structure, and absence of scripts/remote background imagery.
+- Template is a source artifact only: it is not installed in Shopify notifications, not connected to a sending provider, and no customer emails have been sent. The email copy has not yet been previewed in Gmail/Apple Mail/Outlook. A real test send is still required after a sender/provider is configured.
