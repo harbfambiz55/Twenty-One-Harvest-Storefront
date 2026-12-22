@@ -80,3 +80,7 @@ if (!css.includes('@media(max-width:760px)') || !css.includes('background-color:
 if (!/\.farm-story\{[^}]*background:#303D2B/.test(css) || !/\.pickup-strip\{[^}]*background:#303D2B/.test(css)) {
   errors.push('Both Our Farm and Contact sections must use the deep-olive background.');
 }
+
+if (!css.includes('.farm-story-copy .text-link{color:#F4EBDD;border-color:#F4EBDD}')) {
+  errors.push('Connect with the farm link must use warm-cream text and underline on the deep-olive section.');
+}
