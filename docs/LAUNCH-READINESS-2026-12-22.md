@@ -112,3 +112,22 @@ Activation is verified at the Shopify product status and publication mutation le
 - CI for commit `7873bd7f4a44a2baddb542ce97f1413a45f22019` completed successfully.
 - Vercel production deployment for that commit is `READY`.
 - No test checkout, order, charge, refund, delivery-profile change or customer email was performed.
+
+
+## Merchant fulfillment decisions — 2026-12-22
+
+Owner confirmed:
+- Eggs: farm pickup or $5 local delivery to ZIP codes 89048 and 89060 only; no shipping outside those ZIPs.
+- Calendly is the sole intended pickup scheduling system; do not use Shopify's built-in pickup appointment selector.
+- Checkout instructions should tell farm-pickup customers to schedule after payment, with details sent afterward.
+- Customer egg order confirmation email drafted for owner approval; it has not been installed or sent.
+
+### Calendly availability check
+- Connected Calendly user: `hello@twentyoneharvestco.com`.
+- Only listed event type: `30 Minute Meeting`, inactive, URL `https://calendly.com/hello-twentyoneharvestco/30min`.
+- No active pickup event type is available. The existing inactive general meeting was not reactivated, and no new event was created. A dedicated short pickup event must be explicitly approved before creation/configuration.
+
+### Next safe implementation boundary
+- Shopify delivery profile currently has no origin location, no active delivery methods, and no zones. Do not enable checkout for the eggs until local delivery/pickup configuration is corrected and tested.
+- Need build or configure delivery profile with the farm origin and ZIP-limited local delivery rates, preserving chicken as pickup-only. Shopify mutation should be validated with schema and performed only once full intended settings are known.
+- Do not set customer-facing pickup instructions to an unavailable Calendly URL. After an active pickup event exists, add the approved post-payment scheduling CTA and confirmation email.
