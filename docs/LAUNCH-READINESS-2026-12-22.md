@@ -131,3 +131,21 @@ Owner confirmed:
 - Shopify delivery profile currently has no origin location, no active delivery methods, and no zones. Do not enable checkout for the eggs until local delivery/pickup configuration is corrected and tested.
 - Need build or configure delivery profile with the farm origin and ZIP-limited local delivery rates, preserving chicken as pickup-only. Shopify mutation should be validated with schema and performed only once full intended settings are known.
 - Do not set customer-facing pickup instructions to an unavailable Calendly URL. After an active pickup event exists, add the approved post-payment scheduling CTA and confirmation email.
+
+
+## Calendly egg pickup event created and tested — 2026-12-22
+
+- Created and activated `Farm Pickup — Egg Orders` for the connected host `hello@twentyoneharvestco.com`.
+- Scheduling URL: `https://calendly.com/hello-twentyoneharvestco/farm-pickup-egg-orders`.
+- Duration: 5 minutes; start-time increment: 5 minutes; no buffers; event is free and active.
+- Description tells customers to book only after completing payment and that pickup details will be provided in confirmation.
+- Event-specific availability copied from the existing host schedule, preserving Monday–Friday 11:00 AM–3:00 PM, and adding Saturday/Sunday 7:00 AM–6:00 PM, America/Los_Angeles.
+- Re-read event availability after update and called Calendly availability lookup for Dec 28, 2026–Jan 4, 2027. Calendly returned bookable five-minute slots on the configured days/hours. This verifies schedule availability only; it does not test a completed booking or calendar event creation.
+- No physical address/location was added to the event, so private farm address is not exposed on the public booking page.
+- Existing inactive `30 Minute Meeting` event was left unchanged.
+
+### Remaining integration work
+- Add the scheduling URL to the egg farm-pickup post-checkout path and approved customer confirmation email. Do not show it to local-delivery customers.
+- Verify Shopify order metadata can pass the order number/customer email into Calendly, ideally through a required order-number question or booking form integration.
+- Complete a controlled booking and confirm invitee/host notifications before enabling automatic emails.
+- Owner still needs to approve the drafted egg confirmation email; it has not been sent or installed.
