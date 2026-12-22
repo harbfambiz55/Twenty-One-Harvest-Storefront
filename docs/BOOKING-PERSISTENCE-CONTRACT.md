@@ -108,3 +108,10 @@ This restores the approved hierarchy: deep green hero, cream typography, terraco
 - The farmstand section now uses the sage foundation; the product cards and image backplates use warm cream. The family photograph is framed with sage so it sits within the new foundation.
 - Deep olive hero, harvest-green footer, terracotta accents and dusty-rose contact section are retained.
 - Updated automated checks to expect the sage foundation. Desktop/mobile visual review remains outstanding.
+
+
+## Terracotta story and contact sections — 2026-12-21
+
+- Changed both the Our Farm story section and the Contact section background to the approved terracotta `#B85F43`.
+- Set the Contact heading and supporting paragraph to warm cream `#F4EBDD` for contrast. The Our Farm story retains its existing text hierarchy and warm-cream photo mat.
+- Updated automated checks to require terracotta and warm-cream contrast. Desktop/mobile visual review remains required.
