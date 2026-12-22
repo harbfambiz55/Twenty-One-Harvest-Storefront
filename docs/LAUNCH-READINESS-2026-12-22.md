@@ -44,3 +44,13 @@ Connected store: `my8q-mk61zz-2e.myshopify.com` (Twenty One Harvest Co.).
 ## Safety boundary
 
 No products were published, no theme was published, no customer data was moved into Gardence, no payment or refund was made, and no live email or booking was triggered during this audit.
+
+
+## Product activation — 2026-12-22
+
+Owner explicitly approved activation of the egg and chicken listings. Both products were set to `ACTIVE` and published to the Shopify Online Store publication (`gid://shopify/Publication/388413128864`). Shopify returned no user errors for either status update or publication. A fresh product search confirmed both records are `ACTIVE`.
+
+- Eggs: https://my8q-mk61zz-2e.myshopify.com/products/farm-fresh-eggs — Dozen $6.00, 18-Pack $10.00, inventory 10 each.
+- Chicken deposit: https://my8q-mk61zz-2e.myshopify.com/products/whole-farm-raised-chicken-pre-order — $10.00 deposit, inventory 35; final price remains $6.99/lb as stated in the description.
+
+Activation is verified at the Shopify product status and publication mutation level. A live customer checkout has not been completed, so payment, pickup/delivery availability, tax calculation, and confirmation emails remain to be tested. No test order or payment was created.
