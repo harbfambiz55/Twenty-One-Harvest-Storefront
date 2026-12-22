@@ -100,3 +100,11 @@ The prior palette pass remained too pale compared with the approved mockup. The 
 - The farmstand is now a clear sage field (`#DDE2D1`) rather than a near-cream wash; product cards remain warm cream with stronger borders and terracotta image dividers.
 
 This restores the approved hierarchy: deep green hero, cream typography, terracotta/rose accents, and alternating cream and sage sections. Automated checks were updated to enforce the stronger color values. Final visual review is still required.
+
+
+## Sage foundation revision — 2026-12-21
+
+- Switched the global warm-cream and sage roles as requested: sage `#AAB694` is now the primary page foundation and warm cream `#F4EBDD` is used for cards, photo framing and contrasting surfaces.
+- The farmstand section now uses the sage foundation; the product cards and image backplates use warm cream. The family photograph is framed with sage so it sits within the new foundation.
+- Deep olive hero, harvest-green footer, terracotta accents and dusty-rose contact section are retained.
+- Updated automated checks to expect the sage foundation. Desktop/mobile visual review remains outstanding.
