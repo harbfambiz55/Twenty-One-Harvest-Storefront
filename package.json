@@ -14,7 +14,8 @@
     "test:booking-persistence-contract": "node scripts/test-booking-persistence-contract.mjs",
     "test:booking-persistence-postgres": "node scripts/test-booking-persistence-postgres.mjs",
     "test:shopify-webhook-hmac": "node scripts/test-shopify-webhook-hmac.mjs",
-    "test:launch-metadata": "node scripts/test-launch-metadata.mjs"
+    "test:launch-metadata": "node scripts/test-launch-metadata.mjs",
+    "test:egg-email-template": "node scripts/test-egg-email-template.mjs"
   },
   "dependencies": {
     "next": "^15.5.9",
