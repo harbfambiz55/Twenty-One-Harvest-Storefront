@@ -6,7 +6,7 @@ const css = await readFile(path.join(root, 'src/app/globals.css'), 'utf8');
 const page = await readFile(path.join(root, 'src/app/page.tsx'), 'utf8');
 const files = new Set(await readdir(path.join(root, 'public/images')));
 const errors = [];
-const references = [...css.matchAll(/url\\(['"]?([^'")]+)['"]?\\)/g)]
+const references = [...css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)]
   .map((match) => match[1]).filter((value) => value.startsWith('/images/'));
 
 for (const reference of references) {
@@ -24,10 +24,10 @@ for (const [needle, message] of [
 if (page.includes('productEnquiryHref') || page.includes('Enquire ↗')) errors.push('Product cards must not use email-only enquiry links.');
 if (page.includes('✳')) errors.push('Decorative star must not appear beside the wordmark.');
 if (!css.includes('--sage:#A0AE89') || !css.includes('--cream:#F4EBDD')) errors.push('Approved sage and warm cream tokens are missing.');
-if (!/\\.site-header\\{[^}]*background:#A0AE89/.test(css)) errors.push('Header must use sage #A0AE89.');
-if (!/\\.section-wrap\\{[^}]*background:#A0AE89/.test(css)) errors.push('Farmstand foundation must use sage #A0AE89.');
-if (!/\\.farm-story\\{[^}]*background:#A0AE89/.test(css)) errors.push('Our Farm must use sage #A0AE89 on desktop.');
-if (!/\\.pickup-strip\\{[^}]*background:#4B593E/.test(css)) errors.push('Contact must use deep olive #4B593E.');
+if (!/\.site-header\{[^}]*background:#A0AE89/.test(css)) errors.push('Header must use sage #A0AE89.');
+if (!/\.section-wrap\{[^}]*background:#A0AE89/.test(css)) errors.push('Farmstand foundation must use sage #A0AE89.');
+if (!/\.farm-story\{[^}]*background:#A0AE89/.test(css)) errors.push('Our Farm must use sage #A0AE89 on desktop.');
+if (!/\.pickup-strip\{[^}]*background:#4B593E/.test(css)) errors.push('Contact must use deep olive #4B593E.');
 if (!css.includes('background-size:100% auto;background-position:center 48%')) errors.push('Desktop hero image scale must remain 100%.');
 if (!css.includes('background-size:100% auto;background-position:center center')) errors.push('Mobile hero image scale must remain 100%.');
 if (!css.includes('background-size:cover;background-position:center 38%') || !css.includes('aspect-ratio:5/4')) errors.push('Family photo must fill its 5:4 frame with the approved moderate crop.');
