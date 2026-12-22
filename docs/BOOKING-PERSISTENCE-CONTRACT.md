@@ -162,3 +162,10 @@ This restores the approved hierarchy: deep green hero, cream typography, terraco
 - On mobile only, the Our Farm section background is sage `#A0AE89`; desktop Our Farm remains deep olive `#4B593E` as previously requested. The mobile Our Farm text and link colors switch to dark green/terracotta for contrast on sage.
 - Increased mobile hero image scale from `72%` to `100%` so more of the hero area is occupied by the harvest photograph.
 - Added automated assertions for the mobile hero image scale and sage Our Farm background.
+
+
+## Desktop/mobile visual parity — 2026-12-21
+
+- Matched desktop Our Farm section to mobile sage `#A0AE89`, with dark green typography and terracotta link accents.
+- Increased desktop hero image scale from 78% to 100%, matching the mobile image scale. Desktop/mobile retain their distinct text-overlay direction and layout behavior, but share the same image scale and hero surround.
+- Updated automated checks to require the desktop sage background and 100% hero image scale.
