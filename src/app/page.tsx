@@ -28,7 +28,6 @@ export default function Home() {
         <a className="wordmark" href="#top" aria-label="Twenty One Harvest Co. home">
           <span>TWENTY ONE</span>
           <span>HARVEST CO.</span>
-          <i aria-hidden="true">✳</i>
         </a>
         <nav aria-label="Main navigation">
           <a href="#top">Home</a>
