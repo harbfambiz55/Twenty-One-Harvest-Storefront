@@ -168,3 +168,20 @@ Owner confirmed:
 - Extended `scripts/test-egg-email-template.mjs` to verify both rendering paths, escaping, and rejection of invalid fulfillment types or non-Calendly links. Existing npm script `test:egg-email-template` runs these checks.
 - Sender readiness: `hello@twentyoneharvestco.com` is the approved From address, but no transactional email provider/API credentials or verified sending domain are configured in the storefront. A Hostinger Mail connection has been suggested for mailbox access; connecting a mailbox alone does not establish a secure Shopify webhook-triggered transactional sending integration. No test email or customer email was sent.
 - The template/renderer remain provider-neutral and are not wired to Shopify notifications or live order events. Next step is selecting and configuring a transactional sending channel, verifying sender/domain authentication, then adding an idempotent paid-order trigger and sending a controlled test to the owner before enabling customer sends.
+
+
+## Zoho sender verification — 2026-12-23
+
+Read-only checks through the connected Zoho CRM integration:
+
+- `ZohoCRM_getFromAddresses` confirms the configured primary sender is `hello@twentyoneharvestco.com` (user: Lisa Harbauer).
+- `ZohoCRM_getCompose` confirms the default From and Reply-To addresses are both `hello@twentyoneharvestco.com`.
+- `ZohoCRM_getEmailConfiguration` returned HTTP 204 (no CRM mailbox configuration details exposed).
+- `ZohoCRM_getEmailRelays` returned HTTP 204 (no Zoho CRM email relay configured).
+- `ZohoCRM_getEmailRelayMetadata` returned account capability metadata: relay supports MASS_MAIL, AUTOMATED, and INDIVIDUAL email types, but `domains` is empty. No verified relay domain is configured through this CRM relay feature.
+- The CPaaS connector itself is not exposed as a callable sending tool in this workspace, so its separate configuration cannot be confirmed or used from here.
+
+### Interpretation and safety
+- The `hello@twentyoneharvestco.com` address is configured as the default sender within Zoho CRM. This is not proof that Zoho Mail mailbox access or Zoho CPaaS domain authentication is configured.
+- No relay, domain, credentials, or sending settings were created or modified. No test or customer email was sent.
+- Next: confirm CPaaS sender/domain setup in its own console or expose its API connector; then securely configure a transactional sender and send a test only to the owner. Do not place Zoho CRM mailbox SMTP credentials in the storefront.
