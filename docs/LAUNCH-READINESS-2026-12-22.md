@@ -185,3 +185,12 @@ Read-only checks through the connected Zoho CRM integration:
 - The `hello@twentyoneharvestco.com` address is configured as the default sender within Zoho CRM. This is not proof that Zoho Mail mailbox access or Zoho CPaaS domain authentication is configured.
 - No relay, domain, credentials, or sending settings were created or modified. No test or customer email was sent.
 - Next: confirm CPaaS sender/domain setup in its own console or expose its API connector; then securely configure a transactional sender and send a test only to the owner. Do not place Zoho CRM mailbox SMTP credentials in the storefront.
+
+
+## Latest release health and active product recheck — 2026-12-23
+
+- GitHub Actions run for commit `9687d5b0ac6bddcd44cc3abde86f8d746dc4c76e` completed with conclusion `success`.
+- Vercel production deployment `dpl_BSBKLQ63L9Jq9MieBe6xtrHCXzJ8` for the same commit is `READY`.
+- Re-queried Shopify: Farm Fresh Eggs and Whole Farm-Raised Chicken — Pre-Order remain `ACTIVE`. Egg variants remain $6/dozen and $10/18-pack, taxable, inventory-tracked, and `requiresShipping: true`. Chicken deposit remains $10, non-taxable, inventory-tracked, and `requiresShipping: false`.
+- Temporary checkout test product remains `DRAFT` at $0.00; it is not purchasable.
+- No paid checkout or test booking has been performed. Current delivery profile remains without an origin location, active delivery methods or delivery zones, so egg fulfillment checkout still needs configuration and end-to-end testing.
