@@ -203,3 +203,15 @@ Read-only checks through the connected Zoho CRM integration:
 - Owner's temporary product preview screenshot shows a Shopify `Transaction failed` dialog stating checkout is temporarily unavailable due to technical problems. The product preview page is visible in a password-protected theme preview (`New Theme`, password protected). This is not a successful checkout test and does not prove the product's price or publication is the cause. Need inspect Shopify Payments/payment test mode and store checkout restrictions in Admin before retrying. No test order or charge was created.
 - Calendly event `Farm Pickup — Egg Orders` weekend availability corrected from 7:00 AM–6:00 PM to 7:00 AM–5:00 PM Pacific. Weekdays remain 11:00 AM–3:00 PM. Re-read saved rules and queried availability for Dec 29, 2026–Jan 4, 2027; Calendly returned five-minute slots within the corrected window. No booking was created.
 - Owner confirms Zoho Mail and Zoho Calendars are connected and believes Zoho can send the test email without Zoho CPaaS. Available Zoho connector currently exposes Zoho CRM `sendMail`, which is record-scoped and requires a CRM record ID; direct Zoho Mail send action is not exposed. Default From/Reply-To are `hello@twentyoneharvestco.com`. No test email was sent in this step because direct mailbox sending could not be verified and creating a new CRM contact solely to enable sendMail would add an unnecessary record. Next safe step: discover/use direct Zoho Mail send tool if it becomes available, or use an existing CRM record only with owner's recipient confirmation.
+
+
+## Dedicated farm Supabase project created — 2026-12-28
+
+- Owner approved creating a separate project in the existing `Harbauer Family` Supabase organization. The project cost quote was `$0/month` at creation time.
+- Created project `Twenty One Harvest Co.` in `us-west-2` (Oregon), ref `wpgscokuviolczergsiu`, URL `https://wpgscokuviolczergsiu.supabase.co`.
+- Project status verified `ACTIVE_HEALTHY`. Gardence Project and Gardence Staging were not modified.
+- Applied existing migration `202612210001_pickup_booking_persistence.sql` to this dedicated farm project.
+- Verified `farmstand.pickup_bookings` and `farmstand.pickup_slot_capacity` exist, and RPCs `create_or_get_egg_pickup_booking` and `transition_pickup_booking` exist.
+- Checked Supabase security advisors: no lints returned. Verified `anon` and `authenticated` have no `USAGE` on schema `farmstand` (closed by default); no browser-facing grants were added.
+- Project URL and publishable key are available from Supabase project settings. No secret/service-role key has been copied into GitHub, chat, or client code. No Zoho credentials have been stored yet.
+- This is a foundation only: no capacity slots are seeded, no RLS/customer tables, no webhook or email callback deployed, and no production order workflow is active. Next work: provision a server-only credential path, create secure Zoho OAuth callback/token storage using server-side secrets, then verify sender and perform owner-only test email. Do not expose service-role credentials to browser code.
