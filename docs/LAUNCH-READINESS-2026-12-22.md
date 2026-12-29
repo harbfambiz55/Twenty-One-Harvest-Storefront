@@ -290,3 +290,13 @@ Read-only checks through the connected Zoho CRM integration:
 - Confirmed deployment reports ACTIVE version 3. Queried stored Shopify fixture and confirmed it remains a test/voided record in received state from the previous function version; it was not modified or processed. No email is triggered by this function.
 - Live signature acceptance and new eligibility branches require a new Shopify test delivery / controlled paid farm order. The connected tools expose no Edge Function invoke action; no synthetic HMAC test was performed. The previous sample event remains non-production and should not be treated as a customer order.
 - Next: create a dedicated idempotent email outbox and order classification workflow; require owner-approved real test order before sending any customer confirmation.
+
+
+## Farm email outbox and order routing — 2026-12-29
+
+- Added `public.farm_email_outbox` with unique dedupe key, Shopify event/order linkage, recipient, workflow kind, template key, minimized payload, status, attempt count, error code and sent timestamp.
+- RLS enabled. PUBLIC/anon/authenticated privileges revoked; service_role granted. Verified anon and authenticated cannot SELECT and service_role can INSERT.
+- Updated `shopify-order-paid` Edge Function to version 5. For HMAC-verified, non-test, non-cancelled, paid farm orders, it classifies exact farm product IDs and inserts one deduplicated held outbox item per applicable flow: eggs confirmation and/or chicken deposit confirmation. Mixed orders receive separate flow records. Event ID and order+workflow dedupe keys prevent duplicate outbox records on webhook retries.
+- All outbox rows default to `held_for_workflow_setup`; no customer email is sent. This deliberate hold remains until customer-facing templates, pickup scheduling link generation, chicken options form and customer preference persistence are ready and approved.
+- Validation: transactional SQL test inserted the same outbox dedupe key twice and observed exactly one row; transaction rolled back. Confirmed no test rows remain (outbox count 0), RLS/grants correct, Edge Function reports ACTIVE v5.
+- Not validated: live paid-order webhook into the new outbox (requires controlled genuine paid order); Zoho delivery for customer templates; order form and pickup links. No customer emails sent.
