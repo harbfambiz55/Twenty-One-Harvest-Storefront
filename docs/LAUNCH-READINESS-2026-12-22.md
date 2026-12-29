@@ -330,3 +330,12 @@ Read-only checks through the connected Zoho CRM integration:
 - Updated `chicken-preferences` Edge Function to v2: GET returns fixed whole-chicken and pricing details plus post-harvest pickup wording; POST accepts optional notes and required pricing acknowledgement only, and delegates atomic persistence/token consumption to the RPC. No pickup-choice field is accepted.
 - Verified function ACTIVE v2 and database tables remain empty with RLS enabled. No customer tokens or preferences exist; no email sent. A live valid-token submission test is still pending because token issuance and public form rendering have not yet been implemented.
 - Next implementation: create safe token issuance integrated with paid chicken order processing, render a branded public HTML form (no database direct access), then test expiry, replay and submission using synthetic records before activating customer emails.
+
+
+## Chicken preference form visual mockup and public page — 2026-12-29
+
+- Generated a visual mockup for owner review using the approved sage (#A0AE89), deep olive (#4B593E), and warm cream palette. It is a design reference only; its decorative poultry artwork and sample order/quantity are not production data and must not be copied into a live customer form as real farm photography or customer values.
+- Deployed `chicken-preferences` Edge Function v3 with a branded HTML GET page and POST form. GET validates the private token and shows a shortened order reference, whole-chicken-only details, post-harvest pickup wording, deposit/per-pound pricing, optional notes and mandatory pricing acknowledgement. POST calls the atomic database RPC; no browser access to database tables.
+- Page response sets no-store, nosniff, no-referrer and restrictive CSP headers. Form does not offer cut/portion or pickup time selections.
+- Deployment ACTIVE v3. No live customer link/token exists; no public customer data or email was used in testing. End-to-end valid-token form submission remains unverified until secure token issuance is implemented. Keep customer form unadvertised and do not send links yet.
+- Next: create idempotent token issuance for chicken-paid orders and link into outbox payload. Add farm email notification after successful submission, with retry/outbox handling. Then test using synthetic order/token and remove test fixtures before enabling customers.
