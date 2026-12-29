@@ -339,3 +339,14 @@ Read-only checks through the connected Zoho CRM integration:
 - Page response sets no-store, nosniff, no-referrer and restrictive CSP headers. Form does not offer cut/portion or pickup time selections.
 - Deployment ACTIVE v3. No live customer link/token exists; no public customer data or email was used in testing. End-to-end valid-token form submission remains unverified until secure token issuance is implemented. Keep customer form unadvertised and do not send links yet.
 - Next: create idempotent token issuance for chicken-paid orders and link into outbox payload. Add farm email notification after successful submission, with retry/outbox handling. Then test using synthetic order/token and remove test fixtures before enabling customers.
+
+
+## Chicken packaging and size preferences added — 2026-12-29
+
+- Owner approved packaging preference for the entire order only: frozen, fresh/chilled, or no preference. No per-bird mixed packaging choices.
+- Owner approved size names and ranges: Family Roasters (7–8 lb) and Classic Roasters (5–6 lb). Customers may allocate their entire ordered quantity between the two sizes and may mark flexible on exact sizes.
+- Added nullable `chicken_quantity` to preference tokens; token issuer must populate it from the verified Shopify chicken line-item quantity before issuing customer link.
+- Expanded atomic `submit_chicken_preferences` RPC to validate allowed packaging choice, integer size quantities, exact sum equal to order quantity, required pricing acknowledgment, token expiry/unused state and notes length. Stores both size counts, flexibility, whole-order packaging preference, pickup-after-harvest instruction and notes in one transaction while consuming token.
+- Updated `chicken-preferences` Edge Function to ACTIVE v4. Form includes whole-order packaging radio choice, Family/Classic quantity fields, flexible checkbox, optional notes, fixed pickup text, pricing acknowledgement. Server validates all values and exact quantity sum before calling RPC.
+- Verified deployed function ACTIVE v4. Verified RPC execution is denied to anon/authenticated and allowed to service_role. No live customer token exists; GET/POST valid-token flow not yet tested. Token issuance is still required before customer use. No email sent.
+- Owner should review the form preview before the workflow is enabled. The flexible checkbox currently records flexibility while still requiring an allocation of the ordered quantity across Family/Classic counts; this is a preference split, not a guarantee of exact weights or availability.
