@@ -239,3 +239,13 @@ Read-only checks through the connected Zoho CRM integration:
 - Test email has NOT been sent. The function is deployed but fail-closed until test recipient and test secret are configured. Zoho docs confirm GET `/api/accounts` for account lookup and POST `/api/accounts/{accountId}/messages` for send, using `Zoho-oauthtoken` authorization.
 - Sources: Zoho Mail API getting started (https://www.zoho.com/mail/help/api/getting-started-with-api.html); Zoho Mail OAuth guide (https://www.zoho.com/mail/help/api/using-oauth-2.html).
 - Security note: authorization code appeared in browser address bar screenshot; it is a one-time code and was exchanged successfully. Do not reuse or share the URL. Close the callback tab after use.
+
+
+## Zoho Mail test sender readiness — 2026-12-29
+
+- Verified the dedicated farm database contains exactly one Zoho OAuth credential record; credential value was not read or exposed.
+- Verified deployed Edge Functions: `zoho-mail-oauth` ACTIVE and `zoho-mail-test` ACTIVE (version 4).
+- Inspected the test function source. It requires POST with `x-farm-test-secret`, refreshes the Zoho access token server-side, resolves the configured `hello@twentyoneharvestco.com` account, and sends one fixed branded HTML test message to `ZOHO_TEST_RECIPIENT`. It does not accept arbitrary recipient, subject, or body fields.
+- The owner reports that `ZOHO_TEST_RECIPIENT` and `ZOHO_TEST_SECRET` have been added. Supabase does not expose secret values for verification, so presence and correctness have not yet been independently confirmed.
+- A live send has NOT yet been executed from this session because no Supabase Edge Function invocation action is exposed in the connected tools. Do not mark email delivery verified until the owner invokes the function once and confirms receipt.
+- Owner test procedure: Supabase Dashboard → Edge Functions → `zoho-mail-test` → Test/Invoke. Method POST; header `x-farm-test-secret: [the value saved as ZOHO_TEST_SECRET]`; JSON body `{}`. The response should be HTTP 200 with `sent: true` and the approved test recipient. If the response is an error, share only the status and error code/message, never the secret or tokens. Then check inbox and spam for subject `Twenty One Harvest Co. — email connection test`.
