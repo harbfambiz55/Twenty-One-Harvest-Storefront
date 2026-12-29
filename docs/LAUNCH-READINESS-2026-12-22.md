@@ -260,3 +260,13 @@ Read-only checks through the connected Zoho CRM integration:
 - Next owner action: add `SHOPIFY_WEBHOOK_SECRET` in Supabase Edge Function secrets using the app's Shopify webhook signing secret (Shopify app client secret associated with webhook HMAC, not an Admin API access token). Then register an `orders/paid` webhook to `https://wpgscokuviolczergsiu.supabase.co/functions/v1/shopify-order-paid` for the farm shop. Confirm webhook delivery using a controlled test order; do not use the temporary product for payment testing until Shopify checkout gateway is fully configured.
 - Important remaining work before customer emails: classify paid line items by known farm product/variant IDs, create order-specific confirmation templates, idempotent outbox, delivery status/retry handling, and customer consent/recipient checks. Chicken deposit follow-up and harvest balance emails are separate workflows and not yet active.
 - Function deployment and DB permission checks passed. Direct live HMAC delivery test was not possible because the Shopify webhook secret has not been provisioned and the webhook is not yet registered.
+
+
+## Shopify paid-order webhook registration attempt — 2026-12-29
+
+- Owner reports that `SHOPIFY_WEBHOOK_SECRET` has been added to the dedicated farm Supabase Edge Function secrets.
+- Attempted to create the `ORDERS_PAID` webhook through Shopify Admin GraphQL with callback `https://wpgscokuviolczergsiu.supabase.co/functions/v1/shopify-order-paid`, JSON format, and minimal fields (id, email, financial_status, currency, total_price, line_items).
+- The connected Shopify tool's safety policy blocked webhook creation because it routes store data to an external server. No webhook was created by this attempt. Do not bypass this restriction.
+- Owner must register the webhook in Shopify Admin manually: Settings → Notifications → Webhooks → Create webhook; event/order paid; format JSON; URL above; API version current stable; save. Shopify signs webhook payloads using the app's webhook signing secret configured as `SHOPIFY_WEBHOOK_SECRET` in Supabase.
+- After manual registration, send a controlled test delivery from Shopify's webhook UI if available. Verify function logs and confirm one event row appears in `public.shopify_webhook_events`; retry same event to confirm unique event ID idempotency. No real customer data should be used for a synthetic test.
+- No customer emails are sent by the webhook function at this stage. It only validates and persists a minimized event. Classification and email outbox remain subsequent tasks.
