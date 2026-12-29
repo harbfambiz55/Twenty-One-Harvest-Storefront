@@ -300,3 +300,13 @@ Read-only checks through the connected Zoho CRM integration:
 - All outbox rows default to `held_for_workflow_setup`; no customer email is sent. This deliberate hold remains until customer-facing templates, pickup scheduling link generation, chicken options form and customer preference persistence are ready and approved.
 - Validation: transactional SQL test inserted the same outbox dedupe key twice and observed exactly one row; transaction rolled back. Confirmed no test rows remain (outbox count 0), RLS/grants correct, Edge Function reports ACTIVE v5.
 - Not validated: live paid-order webhook into the new outbox (requires controlled genuine paid order); Zoho delivery for customer templates; order form and pickup links. No customer emails sent.
+
+
+## Chicken customer preference secure foundation — 2026-12-29
+
+- Created `public.chicken_preference_tokens` for hashed, expiring, one-use customer form tokens linked to Shopify order IDs and customer email.
+- Created `public.chicken_customer_preferences` for one preference record per Shopify order, storing structured JSONB for the final owner-approved fields.
+- Both tables have RLS enabled; PUBLIC/anon/authenticated privileges revoked; service_role granted. Verified browser roles cannot SELECT and service_role can INSERT.
+- Security advisor reports informational RLS-enabled/no-policy findings for these service-only tables. This is intentional: no browser role is granted access; a future public form Edge Function will validate the opaque token and access rows using service_role only.
+- No customer form page or public submission endpoint has been deployed yet. No tokens or real customer data have been created. Existing outbox records remain held. Product IDs reconfirmed from Shopify: eggs `16059615412384`, chicken deposit `16065346011296`; both products are ACTIVE. Temporary test product remains UNLISTED and is not part of the allowlist.
+- Next: finalize customer-facing preference questions with owner, then implement token issuance, one-use submission validation, customer confirmation and farm notification. Keep form inactive until fields and consent wording are approved.
