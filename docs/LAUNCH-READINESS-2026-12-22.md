@@ -270,3 +270,12 @@ Read-only checks through the connected Zoho CRM integration:
 - Owner must register the webhook in Shopify Admin manually: Settings → Notifications → Webhooks → Create webhook; event/order paid; format JSON; URL above; API version current stable; save. Shopify signs webhook payloads using the app's webhook signing secret configured as `SHOPIFY_WEBHOOK_SECRET` in Supabase.
 - After manual registration, send a controlled test delivery from Shopify's webhook UI if available. Verify function logs and confirm one event row appears in `public.shopify_webhook_events`; retry same event to confirm unique event ID idempotency. No real customer data should be used for a synthetic test.
 - No customer emails are sent by the webhook function at this stage. It only validates and persists a minimized event. Classification and email outbox remain subsequent tasks.
+
+
+## Shopify webhook delivery verified — 2026-12-29
+
+- Queried `public.shopify_webhook_events` after owner sent a Shopify test notification.
+- One event was received and persisted: shop `my8q-mk61zz-2e.myshopify.com`, topic `orders/paid`, event ID `4e08148f-3862-41f6-89a5-3ff074b2663d`, received at `2026-12-29 00:35:18 UTC`.
+- Payload is Shopify's sample fixture: order ID `820982911946154508`, sample email `jon@example.com`, financial status `voided`. This is not a real paid order.
+- Successful persistence confirms endpoint reachability, Shopify signature acceptance, expected shop/topic validation and database insert. No email was sent and no customer order was changed.
+- Keep event in `received` status as a test fixture; do not process it into customer fulfillment. Next implement explicit eligibility guard (financial_status must be `paid` and product IDs/variant IDs must match known farm products) before any email automation. A controlled real order will be required to validate real checkout and customer workflows.
