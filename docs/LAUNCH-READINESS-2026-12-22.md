@@ -359,3 +359,12 @@ Read-only checks through the connected Zoho CRM integration:
 - Chicken outbox payload now includes `chicken_quantity` and `preference_url`; customer email remains held, not sent. Existing outbox records are not rewritten by duplicate inserts, so historical held rows may need replay/reconciliation before any send workflow.
 - Validation: function reports ACTIVE v6. Synthetic SQL test exercised atomic submission with a 3-chicken order, fresh/chilled packaging, 1 Family Roaster, 2 Classic Roasters and flexible flag; stored preferences matched expected values and token was consumed. Test transaction rolled back. No synthetic records retained. RPC still denied to anon/authenticated and allowed to service_role.
 - Limitations: no genuine Shopify paid order was generated for end-to-end webhook/token/form test. Token link is not yet mailed because outbox is held. Farm notification email and owner spreadsheet sync are not implemented. Before customer activation, test the webhook with Shopify's signed test event or a controlled genuine order and verify generated link opens/submits exactly once.
+
+
+## Chicken product photo replacement — 2026-12-29
+
+- Uploaded the merchant-approved cleaned white-feathered chicken photo to Shopify Files: `White Chickens in a Sunlit Coop.webp`, file ID `gid://shopify/MediaImage/71789622362272`.
+- Attached it to product `gid://shopify/Product/16065346011296` with alt text: “White-feathered farm-raised chickens in a sunlit coop”. Shopify returned file status READY and no user errors.
+- Reordered the new image to position 0, then removed the previous product-image association (`gid://shopify/MediaImage/71535745204384`) from the chicken product. The previous file remains in Shopify Files; it was not deleted.
+- Verified by reading the product back from Shopify: featuredMedia is the new white-chicken image and the product media gallery contains exactly that one image, READY. Product title/status/price unchanged.
+- No theme publication or other product changes were made.
