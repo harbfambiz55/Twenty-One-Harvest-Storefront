@@ -279,3 +279,14 @@ Read-only checks through the connected Zoho CRM integration:
 - Payload is Shopify's sample fixture: order ID `820982911946154508`, sample email `jon@example.com`, financial status `voided`. This is not a real paid order.
 - Successful persistence confirms endpoint reachability, Shopify signature acceptance, expected shop/topic validation and database insert. No email was sent and no customer order was changed.
 - Keep event in `received` status as a test fixture; do not process it into customer fulfillment. Next implement explicit eligibility guard (financial_status must be `paid` and product IDs/variant IDs must match known farm products) before any email automation. A controlled real order will be required to validate real checkout and customer workflows.
+
+
+## Paid-order eligibility guard — 2026-12-29
+
+- Updated `shopify-order-paid` Edge Function to version 3.
+- Added exact farm product allowlist: Shopify product IDs `16059615412384` (eggs) and `16065346011296` (chicken deposit). Orders containing neither are marked ignored.
+- Added financial status gate: only `paid` orders can be eligible. Unpaid/authorized/voided/refunded statuses are ignored. Shopify test fixtures are always ignored. Cancelled orders are ignored.
+- Persisted minimized eligibility classification and Shopify test/cancellation flags alongside line items, while retaining HMAC, shop/topic, event ID, size and duplicate protections.
+- Confirmed deployment reports ACTIVE version 3. Queried stored Shopify fixture and confirmed it remains a test/voided record in received state from the previous function version; it was not modified or processed. No email is triggered by this function.
+- Live signature acceptance and new eligibility branches require a new Shopify test delivery / controlled paid farm order. The connected tools expose no Edge Function invoke action; no synthetic HMAC test was performed. The previous sample event remains non-production and should not be treated as a customer order.
+- Next: create a dedicated idempotent email outbox and order classification workflow; require owner-approved real test order before sending any customer confirmation.
