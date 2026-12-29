@@ -319,3 +319,14 @@ Read-only checks through the connected Zoho CRM integration:
 - Verified deployed function is ACTIVE v1. Database check confirms both token and preference tables have RLS enabled and currently contain zero rows. No customer links have been issued, no preferences submitted, and no customer emails sent.
 - Important limitation: endpoint is a private foundation only. It does not issue tokens, generate/send links, render a public form, or notify the farm. Submission/token consumption is not yet a single database transaction; before enabling customer use, replace this with an atomic database RPC that consumes the token and upserts preferences together, and add rate limiting / abuse controls. No live token flow test was possible because no valid token exists.
 - Next owner decision: confirm whether pickup preference should offer only farm pickup vs. contact me, or include an additional option. Confirm whether the form should ask for any other specific information beyond whole chicken, notes, pickup preference and pricing acknowledgement. Keep customer form inactive until owner approves wording and fields.
+
+
+## Chicken preference form owner decisions and atomic submission — 2026-12-29
+
+- Owner confirmed whole chickens only; no cuts/portion choices.
+- Owner chose not to ask customers to select pickup times/options in the preference form. Customer-facing copy should state: “We will contact you to arrange farm pickup after harvest.”
+- Owner approved an optional notes field.
+- Added `public.submit_chicken_preferences(text,text,boolean)` SECURITY DEFINER RPC with fixed safe search_path. It validates token hash, checks expiry and unused state under row lock, validates notes length and mandatory pricing acknowledgement, writes fixed `whole_chicken` and post-harvest pickup arrangement values, then consumes the token in the same transaction. Execute is revoked from PUBLIC/anon/authenticated and granted only to service_role.
+- Updated `chicken-preferences` Edge Function to v2: GET returns fixed whole-chicken and pricing details plus post-harvest pickup wording; POST accepts optional notes and required pricing acknowledgement only, and delegates atomic persistence/token consumption to the RPC. No pickup-choice field is accepted.
+- Verified function ACTIVE v2 and database tables remain empty with RLS enabled. No customer tokens or preferences exist; no email sent. A live valid-token submission test is still pending because token issuance and public form rendering have not yet been implemented.
+- Next implementation: create safe token issuance integrated with paid chicken order processing, render a branded public HTML form (no database direct access), then test expiry, replay and submission using synthetic records before activating customer emails.
