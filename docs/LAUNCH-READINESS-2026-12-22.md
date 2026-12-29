@@ -368,3 +368,13 @@ Read-only checks through the connected Zoho CRM integration:
 - Reordered the new image to position 0, then removed the previous product-image association (`gid://shopify/MediaImage/71535745204384`) from the chicken product. The previous file remains in Shopify Files; it was not deleted.
 - Verified by reading the product back from Shopify: featuredMedia is the new white-chicken image and the product media gallery contains exactly that one image, READY. Product title/status/price unchanged.
 - No theme publication or other product changes were made.
+
+
+## Zoho customer outbox sender — 2026-12-29
+
+- Deployed Supabase Edge Function `farm-email-outbox-sender` (version 1) to the dedicated Twenty One Harvest Co. project `wpgscokuviolczergsiu`.
+- Sender authenticates its POST request with a dedicated `FARM_MAIL_WORKER_SECRET` header, refreshes the existing Zoho OAuth token, resolves the configured sender account, and processes up to 10 queued outbox records per invocation.
+- Uses a conditional status update (`queued` → `processing`) to claim rows and avoid two workers sending the same row concurrently. Successful messages are marked `sent`; Zoho failures are marked `failed` with a bounded error code. Customer addresses and tokens are never logged.
+- Templates currently cover chicken deposit confirmation with the secure preference link and egg order acknowledgement. Mixed orders produce the separate egg and chicken messages already queued by the paid-order webhook.
+- The worker is deployed but intentionally not activated by a scheduler. It cannot send until the dedicated `FARM_MAIL_WORKER_SECRET` is configured in Supabase Edge Function secrets and a controlled invocation is tested. No customer messages were sent during deployment. The outbox had zero records at inspection.
+- Remaining validation: configure the worker secret, test unauthorized and authorized empty-queue invocation, then submit a Shopify test order and confirm exactly one customer email and `sent` status. Add scheduled invocation only after that test succeeds.
